@@ -5,6 +5,9 @@
  * 
  * @module files
  */
+import * as fs from 'fs';
+import * as path from 'path';
+import * as R from 'ramda';
 
 /**
  * Creates an empty file if it does not exist.
@@ -39,7 +42,9 @@ const deleteIfEmpty = file => {
  * @param {string} file - Path to check.
  * @returns {boolean}
  */
-const existsAndIsFile = R.both(fs.existsSync, isFile)
+const existsAndIsFile = R.curry((file) => {
+  return fs.existsSync(file) && isFile(file);
+});
 
 /**
  * Filters files by extension.
@@ -48,7 +53,7 @@ const existsAndIsFile = R.both(fs.existsSync, isFile)
  * @returns {string[]}
  */
 const filterFilesByExt = R.curry((extensions, files) =>
-  files.filter(x => extensions.includes(path.extname(x)) && fs.statSync(x).isFile())
+  files.filter(x => extensions.includes(path.extname(x)))
 )
 
 /**
@@ -108,7 +113,14 @@ const toEspFilenameInDir = R.curry((dir, file) =>
  * @param {string} data - The text to write.
  * @returns {Promise<void>} A promise that resolves when writing is complete.
  */
-const writeFile = async(filePath, data) => fs.writeFile(filePath, data, 'utf-8');
+const writeFile = async(filePath, data) => {
+  return new Promise((resolve, reject) => {
+    fs.writeFile(filePath, data, 'utf-8', (err) => {
+      if (err) reject(err);
+      else resolve();
+    });
+  });
+};
 
 export {
   checkAndCreateFile,

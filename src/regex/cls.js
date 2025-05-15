@@ -6,12 +6,13 @@
  *
  * @module regex.cls
  */
-
 import * as R from 'ramda';
 import * as patt from './patterns.js';
-import { add } from './add.js';
+import * as add from './add.js';
+import * as make from './make.js';
 
 const iniFile = {
+    /**
     /**
      * Removes inline comments from INI-style RDP configuration files.
      * @param {string} txt - The text containing comments.
@@ -22,12 +23,11 @@ const iniFile = {
     /**
      * Removes comparison lines that are found outside the expected header section.
      * @param {string} nameFileInHead - The expected header name.
-     * @param {string} txt - The text to search in.
      * @returns {string} The modified text with out-of-header comparisons removed.
      */
     removeComparisonsOutsideHeader: (nameFileInHead, txt) => {
-        if (make.cmpOutSide(nameFileInHead).test(txt)) {
-        return txt.replace(make.cmpOutSide(nameFileInHead), '');
+        if (make.matchOtherSections(nameFileInHead).test(txt)) {
+        return txt.replace(make.matchOtherSections(nameFileInHead), '');
         }
         return txt;
     },
@@ -35,12 +35,11 @@ const iniFile = {
     /**
      * Removes all content outside a defined header section.
      * @param {string} nameFileInHead - The expected header name.
-     * @param {string} txt - The full configuration text.
      * @returns {string} Cleaned text with content outside the header removed.
      */
     removeContentOutsideHeader: (nameFileInHead, txt) => {
-        if (make.outSide(nameFileInHead).test(txt)) {
-        return txt.replace(make.outSide(nameFileInHead), '');
+        if (make.matchOtherSections(nameFileInHead).test(txt)) {
+        return txt.replace(make.matchOtherSections(nameFileInHead), '');
         }
         return txt;
     },
@@ -187,11 +186,10 @@ const txt = {
     trimEachLine: R.pipe(
         R.split(/\r\n|\r/g),
         R.map(R.trim),
-        R.join('\n')
     )
 }
 
-module.exports = {
+export {
     iniFile,
     path,
     rdp,

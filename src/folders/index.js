@@ -7,6 +7,7 @@
  */
 import { promises as fs } from 'fs';
 import path from 'path';
+import * as R from 'ramda';
 
 /**
  * Creates a directory if it does not exist.
@@ -20,7 +21,9 @@ const createFolder = async(dirPath) => await fs.mkdir(dirPath, { recursive: true
  * @param {string} directoryPath - The path to check.
  * @returns {boolean} True if the path exists and is a directory, false otherwise.
  */
-const existsAndIsDirectory = R.both(fs.existsSync, isDirectory);
+const existsAndIsDirectory = R.curry((directoryPath) => {
+  return fs.existsSync(directoryPath) && isDirectory(directoryPath);
+});
 
 /**
  * Retrieves all files (not directories) within a directory.

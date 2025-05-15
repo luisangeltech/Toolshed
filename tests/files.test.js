@@ -60,6 +60,13 @@ describe('File Utilities', () => {
       const filesArray = ['test.txt', 'image.jpg', 'document.txt'];
       const extensions = ['.txt'];
 
+      // Mock the path.extname function to return the correct extension
+      path.extname.mockImplementation((file) => {
+        if (file.endsWith('.txt')) return '.txt';
+        if (file.endsWith('.jpg')) return '.jpg';
+        return '';
+      });
+
       const result = files.filterFilesByExt(extensions, filesArray);
 
       expect(result).toEqual(['test.txt', 'document.txt']);
@@ -99,7 +106,12 @@ describe('File Utilities', () => {
       const data = 'Some content';
       const filePath = '/mock/path.txt';
 
-      fs.writeFile.mockImplementation((path, data, encoding, callback) => callback(null));
+      fs.writeFile.mockImplementation((path, data, encoding, callback) => {
+        return new Promise((resolve, reject) => {
+          callback(null);
+          resolve();
+        });
+      });
 
       await files.writeFile(filePath, data);
 

@@ -7,6 +7,8 @@
  */
 
 import chardet from 'chardet';
+import * as fs from 'fs';
+import iconv from 'iconv-lite';
 
 /**
  * Decodes a Base64 encoded string.

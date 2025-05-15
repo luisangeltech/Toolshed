@@ -39,6 +39,9 @@ const debounce = (fn, wait) => {
  *   the value. If it's the same value, the key is removed from the result.
  */
 function diff(obj1, obj2) {
+    // Define isEqual function if it doesn't exist in this scope
+    const isEqual = (a, b) => a === b;
+
     const diff = Object.keys(obj1).reduce((result, key) => {
         if (!obj2.hasOwnProperty(key)) {
             result.push(key);

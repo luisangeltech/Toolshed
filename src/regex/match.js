@@ -15,8 +15,9 @@
  * 
  * @module regex.match
  */
-import * as R from 'ramda';;
-import patt from './patterns.js';
+import * as R from 'ramda';
+import * as patt from './patterns.js';
+import * as make from './make.js';
 
 /**
  * Searches for and returns a full INI section by exact name.
@@ -26,8 +27,8 @@ import patt from './patterns.js';
  * @returns {string[]|false} - Matches for the section or `false` if not found.
  */
 const findSectionByName = R.curry((nameComp, txt) =>
-    (make.sectionByName(nameComp).test(txt))
-        ? txt.match(make.sectionByName(nameComp))
+    (make.matchFullSection(nameComp).test(txt))
+        ? txt.match(make.matchFullSection(nameComp))
         : false
 );
 
@@ -39,8 +40,8 @@ const findSectionByName = R.curry((nameComp, txt) =>
  * @returns {string[]|false} - Matches found or `false` if none.
  */
 const findSectionByFileName = R.curry((nameComp, txt) => {
-    if (make.sectionByNameFile(nameComp).test(txt)) {
-        return txt.match(make.sectionByNameFile(nameComp));
+    if (make.iniFileSectionByBaseFile(nameComp).test(txt)) {
+        return txt.match(make.iniFileSectionByBaseFile(nameComp));
     } else {
         return false;
     }
@@ -109,8 +110,8 @@ const matchFullKey = txt =>
  * @returns {string|undefined} - The value found or `undefined`.
  */
 const matchKeyContent = R.curry((field, txt) => {
-    if (make.keyContnt(field).test(txt)) {
-        return txt.match(make.keyContnt(field)).join('');
+    if (make.matchKeyValue(field).test(txt)) {
+        return txt.match(make.matchKeyValue(field)).join('');
     }
 });
 
@@ -153,8 +154,8 @@ const matchSectionNameFile = txt =>
  * @returns {string[]|false} - Non-matching sections or `false`.
  */
 const matchSectionOutside = R.curry((nameComp, txt) => {
-    if (make.sectionOutSide(nameComp).test(txt)) {
-        return txt.match(make.sectionOutSide(nameComp));
+    if (make.matchOtherSections(nameComp).test(txt)) {
+        return txt.match(make.matchOtherSections(nameComp));
     } else {
         return false;
     }
