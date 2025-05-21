@@ -5,24 +5,48 @@
  *
  * @module folders
  */
-import { promises as fs } from 'fs';
+import fs from 'fs';
 import path from 'path';
 import * as R from 'ramda';
 
 /**
- * Creates a directory if it does not exist.
- * @param {string} dirPath - The path to the directory.
- * @returns {Promise<void>} A promise that resolves when the directory exists.
+ * Checks if the given path is a directory.
+ * @param {string} directoryPath - The path to check.
+ * @returns {boolean} True if the path is a directory, false otherwise.
  */
-const createFolder = async(dirPath) => await fs.mkdir(dirPath, { recursive: true });
+const isDirectory = (directoryPath) => fs.statSync(directoryPath).isDirectory();
 
 /**
  * Checks if the path exists and is a directory.
  * @param {string} directoryPath - The path to check.
  * @returns {boolean} True if the path exists and is a directory, false otherwise.
  */
-const existsAndIsDirectory = R.curry((directoryPath) => {
-  return fs.existsSync(directoryPath) && isDirectory(directoryPath);
+const existsAndIsDirectory = path => {
+  return fs.existsSync(path) && fs.statSync(path).isDirectory();
+};
+
+/**
+ * Creates a directory if it does not exist.
+ * @param {string} dirPath - The path to the directory.
+ * @returns {Promise<void>} A promise that resolves when the directory exists.
+ */
+const createFolder = async (dirPath) => {
+  if (!existsAndIsDirectory(dirPath)) {
+    await fs.promises.mkdir(dirPath, { recursive: true });
+  }
+};
+
+/**
+ * Resolves full paths for multiple files within a directory.
+ * @param {string} directory - The base directory.
+ * @param {string[]} files - Array of file names.
+ * @returns {string[]} Array of resolved file paths.
+ */
+const resolveFilePaths = R.curry((directory, files) => {
+  if (!Array.isArray(files)) {
+    throw new TypeError('Expected an array of file names');
+  }
+  return R.map((file) => resolveFilePath(directory, file), files);
 });
 
 /**
@@ -31,10 +55,20 @@ const existsAndIsDirectory = R.curry((directoryPath) => {
  * @returns {string[]} Array of file paths.
  */
 const getFiles = (directory) => {
-  const files = fs.readdirSync(directory);
+  if (!fs.existsSync(directory)) {
+    throw new Error(`Directory does not exist: ${directory}`);
+  }
+
+  const files = fs.readdirSync(directory); // Sin el || []
+
+  if (!Array.isArray(files)) {
+    throw new Error(`Expected fs.readdirSync to return an array, got: ${typeof files}`);
+  }
+
   const filePaths = resolveFilePaths(directory, files);
   return R.filter((filePath) => fs.statSync(filePath).isFile(), filePaths);
 };
+
 
 /**
  * Retrieves all files within a directory, excluding specified file names.
@@ -71,19 +105,12 @@ const getFilteredFilesExcluding = R.curry((directory, extensions, namesToOmit) =
 });
 
 /**
- * Checks if the given path is a directory.
- * @param {string} directoryPath - The path to check.
- * @returns {boolean} True if the path is a directory, false otherwise.
- */
-const isDirectory = (directoryPath) => fs.statSync(directoryPath).isDirectory();
-
-/**
  * Lists the files (not directories) within a directory.
  * @param {string} dirPath - The path to the directory.
  * @returns {Promise<string[]>} A promise that resolves with an array of file names.
  */
 const listFiles = async(dirPath) => {
-  const entries = await fs.readdir(dirPath, { withFileTypes: true });
+  const entries = await fs.promises.readdir(dirPath, { withFileTypes: true });
   return entries
     .filter(dirent => dirent.isFile())
     .map(dirent => dirent.name);
@@ -97,14 +124,6 @@ const listFiles = async(dirPath) => {
  */
 const resolveFilePath = R.curry((directory, fileName) => path.resolve(directory, fileName));
 
-/**
- * Resolves full paths for multiple files within a directory.
- * @param {string} directory - The base directory.
- * @param {string[]} files - Array of file names.
- * @returns {string[]} Array of resolved file paths.
- */
-const resolveFilePaths = R.curry((directory, files) => R.map((file) => resolveFilePath(directory, file), files));
-
 export {
   createFolder,
   existsAndIsDirectory,
@@ -117,4 +136,3 @@ export {
   resolveFilePath,
   resolveFilePaths
 };
-  

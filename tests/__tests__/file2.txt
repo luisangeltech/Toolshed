@@ -1,0 +1,4 @@
+Archivo número 2 con contenido adicional.
+Este archivo también sirve para pruebas en funciones que recorren directorios.
+Incluye varias líneas para simular un archivo más largo.
+Fin del archivo.

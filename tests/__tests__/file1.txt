@@ -1,0 +1,3 @@
+Este es el archivo número 1.
+Contiene datos de prueba para verificar la lectura de archivos de texto plano.
+Puedes usar este archivo para probar filtros por extensión o lectura de contenido.
