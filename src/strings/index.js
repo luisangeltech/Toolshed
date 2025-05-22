@@ -5,6 +5,8 @@
  * 
  * @module string
  */
+import * as patt from '../regex/patterns'
+import * as R from 'ramda';
 
 /**
  * Converts a string to camelCase.
@@ -13,7 +15,7 @@
  */
 const camelCase = (str) => {
   return str
-    .split(WORD_SPLIT_REGEX)
+    .split(patt.string.wordSplit)
     .filter(Boolean)
     .map((word, index) =>
       index === 0
@@ -43,7 +45,7 @@ const capitalize = (str) => {
 * @param {number} length - The number of consecutive words to compare per group.
 * @returns {string[]} An array of word fragments from `text1` not found in `text2`.
 */
-const checkDifferencesByLength = (text1, text2, length) => {
+const findUnmatchedPhrases = (text1, text2, length) => {
   const words1 = text1.trim().split(/\s+/);
   if (words1.length < length) return [];
 
@@ -73,45 +75,62 @@ const checkDifferencesByLength = (text1, text2, length) => {
 * - `differences2`: Words or phrases unique to `text2`.
 * - `coincidences`: Matching fragments found in both strings.
 */
-const compareTextByPhraseSimilarity = (text1, text2) => {
- text1 = text1.trim();
- text2 = text2.trim();
+const compare = (text1, text2) => {
 
- if (text1 && text2) {
-   const words1 = text1.split(/\s+/);
-   const words2 = text2.split(/\s+/);
+  const findPattern = (words1, text2) => {
+    const maxLen = words1.length;
 
-   for (let i = Math.min(words1.length, words2.length); i > 0; i--) {
-     for (let j = 0; j <= words1.length - i; j++) {
-       const pattern = words1.slice(j, j + i).join(' ');
-       const coincidenceIndex = text2.indexOf(pattern);
+    // Genera patrones desde más largos a más cortos
+    for (let len = maxLen; len > 0; len--) {
+      for (let start = 0; start <= maxLen - len; start++) {
+        const patternWords = R.slice(start, start + len, words1);
+        const pattern = R.join(' ', patternWords);
+        const index = text2.indexOf(pattern);
 
-       if (coincidenceIndex >= 0) {
-         const before = checkDifferences(
-           words1.slice(0, j).join(' '),
-           text2.slice(0, coincidenceIndex).trim()
-         );
+        if (index >= 0) {
+          return { pattern, start, len, index };
+        }
+      }
+    }
 
-         const after = checkDifferences(
-           words1.slice(j + i).join(' '),
-           text2.slice(coincidenceIndex + pattern.length).trim()
-         );
+    return null;
+  };
 
-         return {
-           differences1: before.differences1.concat(after.differences1),
-           differences2: before.differences2.concat(after.differences2),
-           coincidences: before.coincidences.concat([pattern], after.coincidences),
-         };
-       }
-     }
-   }
- }
+  if (R.isEmpty(text1) || R.isEmpty(text2)) {
+    return {
+      differences1: text1 ? [text1] : [],
+      differences2: text2 ? [text2] : [],
+      coincidences: []
+    };
+  }
 
- return {
-   differences1: text1 ? [text1] : [],
-   differences2: text2 ? [text2] : [],
-   coincidences: [],
- };
+  const words1 = R.split(' ', text1);
+  const match = findPattern(words1, text2);
+
+  if (!match) {
+    return {
+      differences1: [text1],
+      differences2: [text2],
+      coincidences: []
+    };
+  }
+
+  const { pattern, start, len, index } = match;
+
+  const before1 = R.join(' ', R.slice(0, start, words1));
+  const after1 = R.join(' ', R.slice(start + len, Infinity, words1));
+
+  const before2 = R.trim(text2.slice(0, index));
+  const after2 = R.trim(text2.slice(index + pattern.length));
+
+  const diffBefore = compare(before1, before2);
+  const diffAfter = compare(after1, after2);
+
+  return {
+    differences1: R.concat(diffBefore.differences1, diffAfter.differences1),
+    differences2: R.concat(diffBefore.differences2, diffAfter.differences2),
+    coincidences: R.concat(diffBefore.coincidences, R.concat([pattern], diffAfter.coincidences))
+  };
 };
 
 /**
@@ -163,7 +182,7 @@ const getTrailingStringDifference = (strA, strB) => {
  */
 const kebabCase = (str) => {
   return str
-    .split(WORD_SPLIT_REGEX)
+    .split(patt.string.wordSplit)
     .filter(Boolean)
     .map(word => word.toLowerCase())
     .join('-');
@@ -172,8 +191,8 @@ const kebabCase = (str) => {
 export {
   camelCase,
   capitalize,
-  checkDifferencesByLength,
-  compareTextByPhraseSimilarity,
+  findUnmatchedPhrases,
+  compare,
   getTrailingStringDifference,
   kebabCase
 };

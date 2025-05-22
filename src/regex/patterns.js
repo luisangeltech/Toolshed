@@ -194,11 +194,14 @@ const sql = {
 }
 
 const string = {
-    /**
-     * Matches any sequence of non-alphanumeric characters (used to split words).
-     * Example: 'Hello, world!' => ['Hello', 'world']
+    /***
+     * 'hello_world'        → ['hello', 'world']
+     * 'XMLHttpRequest'     → ['XML', 'Http', 'Request']
+     * 'get-User-By-ID'     → ['get', 'User', 'By', 'ID']
+     * 'user123Name'        → ['user', '123', 'Name']
+     * '123Name_value'      → ['123', 'Name', 'value']
      */
-    wordSplit: /[^a-zA-Z0-9]+/
+    wordSplit: /[ _-]+|(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=\d)|(?<=\d)(?=[A-Za-z])/
 }
 
 export {
