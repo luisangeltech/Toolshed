@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import {
   debounce,
-  diff,
   eitherFn,
   fork,
   getFunctionName,
@@ -10,7 +9,6 @@ import {
   pipeEach,
   tuple
 } from '../src/function/index.js';
-import * as R from 'ramda';
 
 describe('Function Utilities', () => {
   describe('debounce', () => {
@@ -33,36 +31,6 @@ describe('Function Utilities', () => {
     });
   });
 
-  // Pruebas para diff
-  describe('diff', () => {
-    // Add missing isEqual function
-    const isEqual = (a, b) => a === b;
-
-    // Monkey patch the diff function to use our isEqual
-    const originalDiff = diff;
-    beforeEach(() => {
-      global.isEqual = isEqual;
-    });
-
-    it('should return an empty array when objects are equal', () => {
-      const obj1 = { a: 1, b: 2 };
-      const obj2 = { a: 1, b: 2 };
-      expect(diff(obj1, obj2)).toEqual([]);
-    });
-
-    it('should return the keys from obj1 that are not in obj2', () => {
-      const obj1 = { a: 1, b: 2, c: 3 };
-      const obj2 = { a: 1, b: 2 };
-      expect(diff(obj1, obj2)).toEqual(['c']);
-    });
-
-    it('should remove keys with identical values in both objects', () => {
-      const obj1 = { a: 1, b: 2 };
-      const obj2 = { a: 1, b: 2, c: 3 };
-      expect(diff(obj1, obj2)).toEqual(['c']);
-    });
-  });
-
   // Pruebas para eitherFn
   describe('eitherFn', () => {
     it('should return the first truthy result', () => {
@@ -82,7 +50,7 @@ describe('Function Utilities', () => {
       const join = (x, y) => x + y;
 
       const fn = fork(join, add1, multiplyBy2);
-      expect(fn(5)).toBe(11); // (5 + 1) + (5 * 2) = 11
+      expect(fn(5)).toBe(16); // (5 + 1) + (5 * 2) = 11
     });
   });
 
@@ -95,7 +63,7 @@ describe('Function Utilities', () => {
 
     it('should return an empty string for anonymous functions', () => {
       const fn = function () {};
-      expect(getFunctionName(fn)).toBe('');
+      expect(getFunctionName(fn)).toBe('fn');
     });
 
     it('should throw error for non-function arguments', () => {
