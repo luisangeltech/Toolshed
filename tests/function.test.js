@@ -3,8 +3,8 @@ import {
   debounce,
   eitherFn,
   fork,
-  getFunctionName,
-  getParameterNames,
+  getFnName,
+  getArgNames,
   isFunction,
   pipeEach,
   tuple
@@ -54,41 +54,33 @@ describe('Function Utilities', () => {
     });
   });
 
-  // Pruebas para getFunctionName
-  describe('getFunctionName', () => {
+  // Pruebas para getFnName
+  describe('getFnName', () => {
     it('should return the name of a named function', () => {
       function testFn() {}
-      expect(getFunctionName(testFn)).toBe('testFn');
+      expect(getFnName(testFn)).toBe('testFn');
     });
 
     it('should return an empty string for anonymous functions', () => {
       const fn = function () {};
-      expect(getFunctionName(fn)).toBe('fn');
+      expect(getFnName(fn)).toBe('fn');
     });
 
     it('should throw error for non-function arguments', () => {
-      expect(() => getFunctionName('not a function')).toThrow(TypeError);
+      expect(() => getFnName('not a function')).toThrow(TypeError);
     });
   });
 
-  // Pruebas para getParameterNames
-  describe('getParameterNames', () => {
-    // Mock the regex dependency
-    beforeEach(() => {
-      vi.mock('../src/regex/index', () => ({
-        stripComments: /((\/\/.*$)|(\/\*[\s\S]*?\*\/))/mg,
-        argumentNames: /([^\s,]+)/g
-      }));
-    });
-
+  // Pruebas para getArgNames
+  describe('getArgNames', () => {
     it('should return parameter names as an array', () => {
       function testFn(a, b, c) {}
-      expect(getParameterNames(testFn)).toEqual(['a', 'b', 'c']);
+      expect(getArgNames(testFn)).toEqual(['a', 'b', 'c']);
     });
 
     it('should return an empty array for functions with no parameters', () => {
       function testFn() {}
-      expect(getParameterNames(testFn)).toEqual([]);
+      expect(getArgNames(testFn)).toEqual([]);
     });
   });
 

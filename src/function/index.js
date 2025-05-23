@@ -9,6 +9,7 @@
  */
 import * as rgx from '../regex/index';
 import * as R from 'ramda';
+import parser from '@babel/parser';
 
 /**
  * Creates a debounced function that delays invoking the original function until after wait milliseconds.
@@ -53,7 +54,7 @@ const fork = (fnJoin, fn1, fn2) => val => fnJoin(fn1(val), fn2(val));
  * @param {Function} func The function whose name to retrieve.
  * @returns {string} The name of the function, or an empty string if it is an anonymous function.
  */
-const getFunctionName = func => {
+const getFnName = func => {
   if (!isFunction(func)) throw new TypeError('"func" must be a function.');
 
   // ECMAScript 2015
@@ -69,14 +70,45 @@ const getFunctionName = func => {
 
 /**
  * Gets the function parameter names as an Array.
- * Usage example: getParameterNames(function (a,b,c){}); // ['a','b','c']
+ * Usage example:
+ *    getArgNames(function (a, b = 2, ...rest) {})); //=> ['a', 'b', '...rest']
+ *    getArgNames(({ x, y }) => x + y); //=> ['{x, y}']
+ *    getArgNames(([a, b]) => a + b); //=> ['[a, b]']
+ *    getArgNames((a, { b, c = 3 }) => a + b + c) => ['a', '{b, c}']
  * @param {Function} func The function whose parameters to extract.
  * @returns {Array} An ordered array of string with the parameters names, or an empty array if the function has no parameters.
  */
-const getParameterNames = func => {
-  const fnStr = func.toString().replace(rgx.stripComments, '');
-  const result = fnStr.slice(fnStr.indexOf('(') + 1, fnStr.indexOf(')')).match(rgx.argumentNames);
-  return result === null ? [] : result;
+function getArgNames(fn) {
+  const code = fn.toString();
+  const ast = parser.parse(`(${code})`, {
+    sourceType: 'unambiguous',
+    plugins: ['jsx']
+  });
+
+  const params =
+    ast.program.body[0].expression.params || // funciones normales y flecha
+    ast.program.body[0].declarations?.[0]?.init?.params; // para declaraciones const x = (a,b)=>{}
+
+  const extract = (param) => {
+    switch (param.type) {
+      case 'Identifier':
+        return param.name;
+      case 'AssignmentPattern':
+        return extract(param.left);
+      case 'RestElement':
+        return '...' + extract(param.argument);
+      case 'ObjectPattern':
+        return '{' + param.properties.map(p =>
+          p.key?.name || p.argument?.name || '?'
+        ).join(', ') + '}';
+      case 'ArrayPattern':
+        return '[' + param.elements.map(e => extract(e || { type: 'Identifier', name: '?' })).join(', ') + ']';
+      default:
+        return '?';
+    }
+  };
+
+  return params.map(extract);
 }
 
 /**
@@ -143,8 +175,8 @@ export {
   debounce,
   eitherFn,
   fork,
-  getFunctionName,
-  getParameterNames,
+  getFnName,
+  getArgNames,
   isFunction,
   pipeEach,
   tuple

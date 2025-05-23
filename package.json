@@ -21,6 +21,7 @@
   "author": "Luis Angel Peña Zuñiga",
   "license": "MIT",
   "dependencies": {
+    "@babel/parser": "^7.27.2",
     "chardet": "^0.8.0",
     "fs": "0.0.1-security",
     "iconv-lite": "^0.5.1",
