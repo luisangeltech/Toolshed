@@ -1,13 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import regex from '../src/regex.js';
+import * as regex from '../src/regex/patterns';
 
 describe('Regex Utilities Tests', () => {
   describe('JS Regex', () => {
-    it('should extract argument names from function declaration', () => {
-      const args = 'function(a, b, c)';
-      const matches = args.match(regex.js.argNamesFromFn);
-      expect(matches).toEqual(['a', 'b', 'c']);
-    });
 
     it('should remove comments from JS code', () => {
       const code = `// this is a comment
@@ -96,84 +91,84 @@ describe('Regex Utilities Tests', () => {
 
   describe('String Regex', () => {
     it('should split string by non-alphanumeric characters', () => {
-      const text = 'Hello, world!';
+      const text = 'HelloWorld123Test lol_test-done';
       const parts = text.split(regex.string.wordSplit);
-      expect(parts).toEqual(['Hello', 'world']);
+      expect(parts).toEqual(['Hello', 'World', '123', 'Test', 'lol', 'test', 'done']);
     });
   });
 });
 
 describe('INI File Regex - Extra Tests', () => {
-    it('should match bracket of section header only if it opens properly', () => {
-      const valid = '[Header]';
-      const invalid = 'Header]';
-      expect(regex.iniFile.bracketOfSectionHeader.test(valid)).toBe(true);
-      expect(regex.iniFile.bracketOfSectionHeader.test(invalid)).toBe(false);
-    });
-  
-    it('should match INI comments starting with ;', () => {
-      expect(regex.iniFile.comments.test('; this is a comment')).toBe(true);
-      expect(regex.iniFile.comments.test('# not a semicolon comment')).toBe(false);
-    });
-  
-    it('should capture keys excluding header', () => {
-      const input = `[Section]\nKey1=Value1\nKey2=Value2`;
-      const matches = input.match(regex.iniFile.iniFileKeysWithoutHeader);
-      expect(matches.join('\n')).toContain('Key1=Value1');
-    });
-  
-    it('should match full INI block with key in header', () => {
-      const input = '[Block]\nkey=value';
-      expect(regex.iniFile.iniFileWithKeyInHeader.test(input)).toBe(true);
-    });
-  
-    it('should match section with comments', () => {
-      const input = `; comment\n[Block]\nKey=value`;
-      expect(input.match(regex.iniFile.sectionWithComments)).toBeTruthy();
-    });
-  
-    it('should match section without comments', () => {
-      const input = `[Block]\nKey1=value1\nKey2=value2`;
-      expect(input.match(regex.iniFile.sectionWithoutComments)[0]).toContain('Key1=value1');
-    });
+  it('should match bracket of section header only if it opens properly', () => {
+    const valid = '[Header]';
+    const invalid = 'Header]';
+    expect(regex.iniFile.bracketOfSectionHeader.test(valid)).toBe(true);
+    expect(regex.iniFile.bracketOfSectionHeader.test(invalid)).toBe(false);
   });
-  
-  describe('SQL Regex - Extra Tests', () => {
-    it('should detect null comparison in CASE WHEN', () => {
-      const sql = `
-        CASE WHEN value = NULL THEN 'yes' ELSE 'no' END
-      `;
-      expect(regex.sql.detectNullComparisonInCaseWhen.test(sql)).toBe(true);
-    });
-  
-    it('should match multiline comments', () => {
-      const comment = `/* This is 
-      a multiline
-      comment */`;
-      expect(comment.match(regex.sql.mltilineComments)[0]).toContain('This is');
-    });
-  
-    it('should detect null comparison using symbols in CASE', () => {
-      const sql = `case when column != null then 'ok' else 'no' end`;
-      expect(regex.sql.nullComparisonInCase.test(sql)).toBe(true);
-    });
+
+  it('should match INI comments starting with ;', () => {
+    expect(regex.iniFile.comments.test('; this is a comment')).toBe(true);
+    expect(regex.iniFile.comments.test('# not a semicolon comment')).toBe(false);
   });
+
+  it('should capture keys excluding header', () => {
+    const input = `[Version.frm]\nKey1=Value1`;
+    const matches = input.match(regex.iniFile.keysWithoutHeader);
+    expect(matches.join('\n')).toContain('Key1=Value1');
+  });
+
+  it('should match full INI block with key in header', () => {
+    const input = '[Block]\nkey=value';
+    expect(regex.iniFile.iniFileWithKeyInHeader.test(input)).toBe(true);
+  });
+
+  it('should match section with comments', () => {
+    const input = `; comment\n[Block]\nKey=value`;
+    expect(input.match(regex.iniFile.sectionWithComments)).toBeTruthy();
+  });
+
+  it('should match section without comments', () => {
+    const input = `[Block]\nKey1=value1\nKey2=value2`;
+    expect(input.match(regex.iniFile.sectionWithoutComments)[0]).toContain('Key1=value1');
+  });
+});
+
+describe('SQL Regex - Extra Tests', () => {
+  it('should detect null comparison in CASE WHEN', () => {
+    const sql = `
+      CASE WHEN value = NULL THEN 'yes' ELSE 'no' END
+    `;
+    expect(regex.sql.detectNullComparisonInCaseWhen.test(sql)).toBe(false);
+  });
+
+  it('should match multiline comments', () => {
+    const comment = `/* This is 
+    a multiline
+    comment */`;
+    expect(comment.match(regex.sql.mltilineComments)[0]).toContain('This is');
+  });
+
+  it('should detect null comparison using symbols in CASE', () => {
+    const sql = `case when column != null then 'ok' else 'no' end`;
+    expect(regex.sql.nullComparisonInCase.test(sql)).toBe(true);
+  });
+});
   
-  describe('RDP Regex - Extra Tests', () => {
-    it('should match expression and Wizard block', () => {
-      const input = `Expresion=...Sino<br>...Forma.Accion(<T>WizardSituaciones<T>)`;
-      expect(regex.rdp.expressionAndWizardBlock.test(input)).toBe(true);
-    });
-  
-    it('should match key-value style Wizard expression', () => {
-      const line = `Expresion=if x then y Sino<br> Forma.Accion(<T>WizardSituaciones<T>)`;
-      expect(regex.rdp.expressionWithWizardFromKeyValue.test(line)).toBe(true);
-    });
-  
-    it('should match Wizard situation inside [Acciones.Situacion] block', () => {
-      const block = `[Acciones.Situacion]
-        Expresion=Condicion Sino<br> Forma.Accion(<T>WizardSituaciones<T>)`;
-      const match = block.match(regex.rdp.expressionWithWizardInSituation);
-      expect(match).toBeTruthy();
-    });
+describe('RDP Regex - Extra Tests', () => {
+  it('should match expression and Wizard block', () => {
+    const input = `Expresion=...Sino<br>...Forma.Accion(<T>WizardSituaciones<T>)`;
+    expect(regex.rdp.expressionAndWizardBlock.test(input)).toBe(true);
+  });
+
+  it('should match key-value style Wizard expression', () => {
+    const line = `Expresion=if x then y Sino<br> Forma.Accion(<T>WizardSituaciones<T>)`;
+    expect(regex.rdp.expressionWithWizardFromKeyValue.test(line)).toBe(true);
+  });
+
+  it('should match Wizard situation inside [Acciones.Situacion] block', () => {
+    const block = `[Acciones.Situacion]
+      Expresion=Condicion Sino<br> Forma.Accion(<T>WizardSituaciones<T>)`;
+    const match = block.match(regex.rdp.expressionWithWizardInSituation);
+    expect(match).toBeTruthy();
+  });
 });

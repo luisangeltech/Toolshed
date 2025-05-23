@@ -67,14 +67,11 @@ const iniFile = {
      * Matches everything but the header in an INI block.
      * Example:
      *  Entry:
-     *      [Version.frm/AccionePerfilDBMail]
-     *      Nombre=PerfilDBMail
-     *      Boton=84
+     *      [Version.frm]\nKey1=Value1\nKey2=Value2\n\n[Version.frm/AccionePerfilDBMail]\nKey1=Value1\nKey2=Value2
      *  Get:
-     *      Nombre=PerfilDBMail
-     *      Boton=84
+     *      'Key1=Value1\nKey2=Value2','Key1=Value1\nKey2=Value2'
      */
-    keysWithoutHeader: /(?<=^\[.*?\])((\r\n|\r|)(?!^\[.+?\]).*?$)+/gm,
+    keysWithoutHeader: /(?<=\[.*?\]\r?\n)(?:[^\[\r\n][^\r\n]*\r?\n?)*/gm,
 
     /**
      * Matches just the header portion of an INI block.
@@ -108,12 +105,6 @@ const iniFile = {
 }
 
 const js = {
-        /**
-         * Matches names of arguments inside function definitions.
-         * Example: function(foo, bar) => ['foo', 'bar']
-         */
-        argNamesFromFn: /([^\s,]+)/g,
-
         /**
          * Removes single-line and multi-line comments from JavaScript functions.
          */
