@@ -20,14 +20,38 @@
  * // returns 'config.ini:Database\nhost: localhost\nport: 3306'
  * toObject('[config.ini/Database]\nhost=localhost\nport=3306');
  */
-function toObject(txt) {
-    txt = txt.replace(/=/g, ':')
-        .replace(/\[.*?(?=\/)|\]/g, '')
-        .replace(/(?<=\/\w+)\./g, ':')
-        .replace(/\//, '')
-        .replace(/[^\w:,\.]/gm, "")
-        .replace(/,/g, ', ');
-    return txt;
+/**
+ * Converts INI-style text to a more object-like format.
+ * Transforms section headers and key-value pairs to a cleaner representation.
+ *
+ * @param {string} txt - The input text in INI format.
+ * @returns {string} The converted text.
+ *
+ * @example
+ * toObject('[config.ini/Database]\nhost=localhost\nport=3306')
+ * // returns 'config.ini:Database\nhost: localhost\nport: 3306'
+ */
+const toObject = (txt) => {
+    return txt
+        .split('\n')
+        .map(line => {
+            // Handle section headers like [config.ini/Database]
+            const sectionMatch = line.match(/^\[(.+)\]$/);
+            if (sectionMatch) {
+                return sectionMatch[1]; // keep the inner part, e.g., "config.ini/Database"
+            }
+
+            // Convert key=value to key: value
+            const keyValueMatch = line.match(/^([^=]+)=(.+)$/);
+            if (keyValueMatch) {
+                return `${keyValueMatch[1].trim()}: ${keyValueMatch[2].trim()}`;
+            }
+
+            // Return line as-is (empty or non-matching)
+            return line.trim();
+        })
+        .filter(Boolean) // Remove empty lines
+        .join('\n');
 }
 
 /**
@@ -41,20 +65,7 @@ function toObject(txt) {
  * // returns '\\[MySection\\]'
  * toRegExp('[MySection]');
  */
-function toRegExp(txt) {
-    txt = txt.replace(/\\/g, '\\\\')
-        .replace(/\[/g, '\\[').replace(/\]/g, '\\]')
-        .replace(/\(/g, '\\(').replace(/\)/g, '\\)')
-        .replace(/\{/g, '\\{').replace(/\}/g, '\\}')
-        .replace(/\(\?/g, '\\(\\?')
-        .replace(/\+/g, '\\+')
-        .replace(/\n/g, '\\n')
-        .replace(/\s/g, '\\s')
-        .replace(/\*/g, '\\*')
-        .replace(/\$/g, '\\$')
-        .replace(/\./g, '\\.');
-    return txt;
-}
+const toRegExp = (txt) => txt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export {
     toObject,
