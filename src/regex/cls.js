@@ -18,7 +18,8 @@ const iniFile = {
      * @param {string} txt - The text containing comments.
      * @returns {string} The text without comments.
      */
-    removeComments: R.replace(patt.iniFile.comments, ''),
+    removeComments: txt =>   txt.replace(/^\s*[;#].*$/gm, '')   // elimina líneas completas de comentario
+        .replace(/([ \t]*)([;#].*)$/gm, ''),  // elimina comentarios al final de línea
 
     /**
      * Removes comparison lines that are found outside the expected header section.
@@ -27,7 +28,7 @@ const iniFile = {
      */
     removeComparisonsOutsideHeader: (nameFileInHead, txt) => {
         if (make.matchOtherSections(nameFileInHead).test(txt)) {
-        return txt.replace(make.matchOtherSections(nameFileInHead), '');
+            return txt.replace(make.matchOtherSections(nameFileInHead), '');
         }
         return txt;
     },
@@ -75,14 +76,14 @@ const sql = {
      * @param {string} txt - SQL script.
      * @returns {string} Script without ANSI settings.
      */
-    removeAnsiControlChars: R.replace(patt.sql.ANSISettings, ''),
+    removeAnsiControlChars: txt => txt.replace(patt.sql.ANSISettings, ''),
 
     /**
      * Removes SQL single-line comments (e.g., `-- comment`) from the script.
      * @param {string} txt - SQL script with line comments.
      * @returns {string} Script without single-line comments.
      */
-    removeLineComments: R.replace(patt.sql.lineComments, ''),
+    removeLineComments: txt => txt.replace(patt.sql.lineComments, ''),
 
     /**
      * Recursively removes multi-line SQL comments (/ * ... * /) from the script.
@@ -103,7 +104,7 @@ const sql = {
      * @param {string} txt - SQL query.
      * @returns {string} Query without NOLOCK clauses.
      */
-    removeWithNoClauses: R.replace(patt.sql.detectNoLockHints, ' ')
+    removeWithNoClauses: txt => txt.replace(patt.sql.detectNoLockHints, ' ')
 }
 
 const txt = {
@@ -123,7 +124,7 @@ const txt = {
      * @param {string} input - String with ampersands.
      * @returns {string} String without ampersands.
      */
-    removeAmpersands: R.replace(/&/g, ''),
+    removeAmpersands: txt => txt.replace(/&/g, ''),
 
     /**
      * Removes all empty lines from a multi-line string.
@@ -141,7 +142,7 @@ const txt = {
      * @param {string} input - String with tabs.
      * @returns {string} String without tabs.
      */
-    removeTabs: R.replace(/\t+/g, ''),
+    removeTabs: (txt) => txt.replace(/\t+/g, ''),
 
     /**
      * Trims whitespace at the start and end of each line in a multi-line string.
