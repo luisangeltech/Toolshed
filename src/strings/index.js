@@ -1,9 +1,9 @@
 /**
- * @file string/index.js
+ * @file strings/index.js
  * @fileoverview Text comparison utilities for detecting word-level similarities and differences.
  * Ideal for linguistic analysis, version tracking, or text validation in JavaScript applications.
  * 
- * @module string
+ * @module strings
  */
 import * as patt from '../regex/patterns'
 import * as R from 'ramda';

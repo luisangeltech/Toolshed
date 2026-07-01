@@ -2,7 +2,7 @@
  * @file patterns.js
  * @fileoverview Regular expression utilities and patterns.
  * Provides reusable regex snippets and helper functions for matching,
- * validating, and ing patterns from strings.
+ * validating, and extracting patterns from strings.
  * Useful for parsing, input validation, and text processing tasks.
  * 
  * @module regex.patterns
@@ -36,7 +36,7 @@ const iniFile = {
     bracketOfSectionHeader: /^\[(?=.*?\]$)/gm,
 
     /**
-     * Matches comment lines in Intelisis config files.
+     * Matches comment lines in INI config files.
      */
     comments: /([ \t]*)([;#].*)$/gm,
 

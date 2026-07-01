@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import * as iniMatchers from '../src/utils/iniMatchers.js';
+import * as iniMatchers from '../src/regex/match.js';
 
 describe('INI Matcher Utilities', () => {
 

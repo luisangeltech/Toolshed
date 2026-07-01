@@ -1,5 +1,5 @@
 /**
- * @file folder/index.js
+ * @file folders/index.js
  * @fileoverview Directory and folder utilities.
  * Includes functions to create, delete, traverse, and validate folder structures.
  *
@@ -71,14 +71,15 @@ const getFiles = (directory) => {
 
 
 /**
- * Retrieves all files within a directory, excluding specified file names.
+ * Retrieves all files within a directory, excluding files whose base name
+ * (e.g. 'secreto.txt') matches an entry in namesToOmit.
  * @param {string} directory - The directory to scan.
- * @param {string[]} namesToOmit - Array of file names to exclude.
- * @returns {string[]} Array of file paths not in the namesToOmit list.
+ * @param {string[]} namesToOmit - Array of file names (not full paths) to exclude.
+ * @returns {string[]} Array of resolved file paths whose base name is not in namesToOmit.
  */
 const getFilesExcluding = R.curry((directory, namesToOmit) => {
   const files = getFiles(directory);
-  return R.without(namesToOmit, files);
+  return R.reject((filePath) => namesToOmit.includes(path.basename(filePath)), files);
 });
 
 /**
@@ -93,15 +94,16 @@ const getFilteredFiles = R.curry((extensions, directory) => {
 });
 
 /**
- * Retrieves files with specified extensions within a directory, excluding specified file names.
+ * Retrieves files with specified extensions within a directory, excluding files
+ * whose base name matches an entry in namesToOmit.
  * @param {string} directory - The directory to scan.
  * @param {string[]} extensions - Array of file extensions to filter by.
- * @param {string[]} namesToOmit - Array of file names to exclude.
- * @returns {string[]} Array of file paths matching the extensions and not in the namesToOmit list.
+ * @param {string[]} namesToOmit - Array of file names (not full paths) to exclude.
+ * @returns {string[]} Array of resolved file paths matching the extensions and not in the namesToOmit list.
  */
 const getFilteredFilesExcluding = R.curry((directory, extensions, namesToOmit) => {
   const files = getFilteredFiles(extensions, directory);
-  return R.without(namesToOmit, files);
+  return R.reject((filePath) => namesToOmit.includes(path.basename(filePath)), files);
 });
 
 /**

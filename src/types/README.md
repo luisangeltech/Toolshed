@@ -12,6 +12,9 @@ Checks if a number is odd.
 
 ```js
 isOdd(1);
+// → true
+
+isOdd(2);
 // → false
 ```
 

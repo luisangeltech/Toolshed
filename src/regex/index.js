@@ -12,9 +12,8 @@ import * as match from './match.js';
 import * as cls from './cls.js';
 import * as add from './add.js';
 
-// Define regex patterns used by other modules
+// Convenience alias for the JS comment-stripping pattern.
 const stripComments = patterns.js.comments;
-const argumentNames = patterns.js.argNamesFromFn;
 
 export {
   patterns,
@@ -22,8 +21,7 @@ export {
   match,
   cls,
   add,
-  stripComments,
-  argumentNames
+  stripComments
 };
 
 export default {

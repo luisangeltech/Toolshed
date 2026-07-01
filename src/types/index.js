@@ -1,9 +1,8 @@
 /**
  * @file types/index.js
- * @fileoverview Type definitions and structural contracts for application components.
- * This file provides reusable types and interfaces to ensure consistency and type safety.
- * Ideal for projects using TypeScript or JSDoc with JavaScript for better developer tooling.
- * 
+ * @fileoverview Small type-checking helpers for primitive values.
+ * Currently provides numeric parity checks; more type predicates can be added here.
+ *
  * @module types
  */
 

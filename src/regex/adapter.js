@@ -10,26 +10,17 @@
  */
 
 /**
- * Converts INI-style text to object-like format.
- * Replaces '=' with ':', handles brackets, slashes, and removes unwanted characters.
- *
- * @param {string} txt - The input text in INI format.
- * @returns {string} The converted text in object-like format.
- *
- * @example
- * // returns 'config.ini:Database\nhost: localhost\nport: 3306'
- * toObject('[config.ini/Database]\nhost=localhost\nport=3306');
- */
-/**
  * Converts INI-style text to a more object-like format.
- * Transforms section headers and key-value pairs to a cleaner representation.
+ * Strips the brackets from section headers (leaving the header text as-is,
+ * slashes included) and turns each `key=value` line into `key: value`.
+ * Empty lines are dropped from the result.
  *
  * @param {string} txt - The input text in INI format.
  * @returns {string} The converted text.
  *
  * @example
  * toObject('[config.ini/Database]\nhost=localhost\nport=3306')
- * // returns 'config.ini:Database\nhost: localhost\nport: 3306'
+ * // returns 'config.ini/Database\nhost: localhost\nport: 3306'
  */
 const toObject = (txt) => {
     return txt

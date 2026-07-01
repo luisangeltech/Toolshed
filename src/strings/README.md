@@ -4,8 +4,8 @@ Funciones utilitarias para el análisis y comparación de textos a nivel de pala
 
 - Convertir cadenas a camelCase (`camelCase`)
 - Capitalizar la primera letra de una cadena (`capitalize`)
-- Encontrar fragmentos únicos en un texto comparado con otro (`checkDifferencesByLength`)
-- Comparar dos textos y obtener coincidencias y diferencias a nivel de frases (`compareTextByPhraseSimilarity`)
+- Encontrar fragmentos únicos en un texto comparado con otro (`findUnmatchedPhrases`)
+- Comparar dos textos y obtener coincidencias y diferencias a nivel de frases (`compare`)
 - Obtener la diferencia final entre dos cadenas (`getTrailingStringDifference`)
 - Convertir cadenas a kebab-case (`kebabCase`)
 
@@ -31,21 +31,21 @@ capitalize('hola');
 
 ---
 
-### checkDifferencesByLength(text1, text2, length)
+### findUnmatchedPhrases(text1, text2, length)
 Encuentra grupos de palabras de longitud length en text1 que no aparecen en text2.
 
 ```js
-checkDifferencesByLength('hola mundo grande', 'hola mundo', 2);
+findUnmatchedPhrases('hola mundo grande', 'hola mundo', 2);
 // → ['mundo grande']
 ```
 
 ---
 
-### compareTextByPhraseSimilarity(text1, text2)
+### compare(text1, text2)
 Compara recursivamente dos textos a nivel de frases, retornando coincidencias y segmentos únicos en ambos textos.
 
 ```js
-compareTextByPhraseSimilarity('hola mundo grande', 'hola planeta grande');
+compare('hola mundo grande', 'hola planeta grande');
 // → {
 //      differences1: ['mundo'],
 //      differences2: ['planeta'],
@@ -81,7 +81,8 @@ string/
 ```
 
 ## 🧪 Dependencias
-No tiene dependencias externas.
+> [Ramda](https://ramdajs.com/): utilidades funcionales usadas en `compare`.
+> `../regex/patterns.js`: provee el patrón `string.wordSplit` usado por `camelCase` y `kebabCase` para dividir palabras.
 
 ## 📜 Licencia
 © MIT - Utilidades modulares para manipulación y comparación de texto en JavaScript.

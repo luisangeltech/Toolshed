@@ -13,8 +13,7 @@ import * as make from './make.js';
 
 const iniFile = {
     /**
-    /**
-     * Removes inline comments from INI-style RDP configuration files.
+     * Removes both full comment lines and trailing inline comments (`;` or `#`) from INI text.
      * @param {string} txt - The text containing comments.
      * @returns {string} The text without comments.
      */
@@ -55,11 +54,12 @@ const iniFile = {
 
 const path = {
     /**
-     * Removes the path from the beginning of the string up to (and including) the file extension.
-     * @param {string} txt - A string containing a file path.
-     * @returns {string} The cleaned string with path and extension removed.
+     * Removes everything before the file extension, leaving only the extension itself
+     * (e.g. 'c:/folder/file.txt' => '.txt').
+     * @param {string} txt - A string ending in a file path.
+     * @returns {string} The string with the path and file name removed, keeping only the extension.
      */
-    removePathUntilExtension: txt => txt.replace(patt.pathUntilExt, ''),
+    removePathUntilExtension: txt => txt.replace(patt.file.pathWithoutExtension, ''),
 
     /**
      * Removes the root path portion from a full file path.
@@ -157,10 +157,11 @@ const txt = {
 
 const rdp = {
     /**
-     * Cleans and normalizes RDP text using a functional pipeline.
-     * Removes ANSI settings, NOLOCK hints, comments, tabs, and extra spacing.
-     * Converts the result to lowercase.
-     * @param {string} txt - Raw RDP configuration text.
+     * Cleans and normalizes an INI/SQL text block using a functional pipeline:
+     * removes ANSI settings, `WITH (NOLOCK)` hints, SQL comments (line and multiline),
+     * tabs, and extra spacing; trims and removes empty lines; inserts a blank line
+     * before populated section headers; and lowercases the final result.
+     * @param {string} txt - Raw text mixing INI headers and embedded SQL.
      * @returns {string} Cleaned and normalized text.
      */
     cleanText: R.pipe(
@@ -184,8 +185,9 @@ const rdp = {
     removeAfterAbbreviationInObj: txt => txt.replace(patt.rdp.postAbbreviationSuffix, ''),
 
     /**
-     * Removes -specific comparisons that appear outside any header.
-     * @param {string} txt - Text containing  INI configuration.
+     * Removes INI keys that are not associated with any section header.
+     * Equivalent to `iniFile.removeHeaderlessComparisons`, exposed here for the RDP pipeline.
+     * @param {string} txt - Text containing INI configuration.
      * @returns {string} Cleaned text.
      */
     removeHeaderlessComparisons: txt => txt.replace(patt.iniFile.keysWithoutHeader, '')

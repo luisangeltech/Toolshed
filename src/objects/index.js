@@ -2,9 +2,12 @@
  * @file objects/index.js
  * @fileoverview Utility functions for working with JavaScript objects.
  * Provides tools for inspecting, transforming, and deeply comparing plain or nested objects.
- * 
+ *
  * @module objects
  */
+import * as R from 'ramda';
+import { isArray, hasArray } from '../arrays/index.js';
+import * as fnNums from '../types/index.js';
 
 /**
  * Recursively freezes an object and all of its nested structures.
@@ -14,7 +17,7 @@
  * @returns {*} - The deeply frozen object.
  */
 const deepFreeze = obj => {
-    if (isObject(obj) && !Object.isFrozen(obj)) {
+    if (isObj(obj) && !Object.isFrozen(obj)) {
         Object.keys(obj).forEach(name => deepFreeze(obj[name]));
         Object.freeze(obj);
     }

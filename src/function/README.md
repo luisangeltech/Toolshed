@@ -5,8 +5,7 @@ Utility functions for working with JavaScript functions. This module includes to
 - Composition and forking (`fork`)
 - Currying and conditional evaluation (`eitherFn`)
 - Creating decorator functions (`debounce`)
-- Functional comparison (`diff`)
-- Function inspection (`getFunctionName, getParameterNames`)
+- Function inspection (`getFnName`, `getArgNames`)
 - Validation (`isFunction`)
 - Chained side effects (`pipeEach`)
 - Immutable constructors (`tuple`)
@@ -19,16 +18,6 @@ Creates a function that delays the execution of `fn` until after `wait` millisec
 ```js
 const log = debounce(() => console.log('Hello'), 300);
 window.addEventListener('resize', log);
-```
-
----
-
-### diff(obj1, obj2)  
-Compares two objects and returns the keys with differences. Ideal for tracking changes between states or props.
-
-```js
-diff({ a: 1, b: 2 }, { a: 1, c: 3 });
-// → ['b', 'c']
 ```
 
 ---
@@ -49,27 +38,27 @@ Runs two functions with the same input and merges their results using `fnJoin`.
 ```js
 const sumLength = fork((a, b) => a + b, s => s.length, s => s.indexOf('a'));
 sumLength('JavaScript');
-// → 10 (length 10 + indexOf 'a' is 0)
+// → 11 (length 10 + indexOf('a') is 1)
 ```
 
 ---
 
-### getFunctionName(func)  
+### getFnName(func)  
 Returns the name of a function, or an empty string if anonymous.
 
 ```js
-getFunctionName(function hello() {});
+getFnName(function hello() {});
 // → 'hello'
 ```
 
 ---
 
-### getParameterNames(func)  
-Extracts parameter names from a function.
+### getArgNames(func)  
+Extracts parameter names from a function using its AST (via `@babel/parser`). Handles defaults, rest params, and destructured object/array parameters.
 
 ```js
-getParameterNames(function (a, b, c) {});
-// → ['a', 'b', 'c']
+getArgNames(function (a, b = 2, ...rest) {});
+// → ['a', 'b', '...rest']
 ```
 
 ---
@@ -120,7 +109,7 @@ function/
 ## 🧪 Dependencies
 
 > [Ramda](https://ramdajs.com/): Functional utilities for composition, filtering, and mapping.
-> [regex](https://www.npmjs.com/package/regex): Utility regex package for parsing functions
+> [@babel/parser](https://babeljs.io/docs/babel-parser): Parses function source into an AST, used by `getArgNames` to extract parameter names.
 
 ## 📜 License  
 © MIT - Modular utilities for reusable functions.

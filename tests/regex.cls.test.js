@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { iniFile, path, rdp, sql, txt } from '../src/utils/cleaners.js';
+import { iniFile, path, rdp, sql, txt } from '../src/regex/cls.js';
 
 describe('INI File Utilities', () => {
   it('removeComments should strip inline comments', () => {
@@ -29,10 +29,10 @@ describe('INI File Utilities', () => {
 });
 
 describe('Path Utilities', () => {
-  it('removePathUntilExtension should remove path up to extension', () => {
-    const input = '/some/dir/file.ext more text';
+  it('removePathUntilExtension should leave only the extension', () => {
+    const input = '/some/dir/file.ext';
     const result = path.removePathUntilExtension(input);
-    expect(result).toBe(' more text');
+    expect(result).toBe('.ext');
   });
 
   it('removeRootFromPath should strip root path', () => {

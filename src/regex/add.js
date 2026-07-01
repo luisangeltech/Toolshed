@@ -9,9 +9,16 @@ import * as patterns from './patterns'
 import * as R from 'ramda'
 
 /**
- * Adds a newline character at the beginning of the text.
- * @param {string} txt - The text to modify.
- * @returns {string} The modified text with a newline at the beginning.
+ * Inserts a blank line before every INI section header that is
+ * immediately followed by at least one `key=value` line.
+ * Useful as a separator so that adjacent sections can be matched individually.
+ *
+ * @param {string} txt - The INI text to modify.
+ * @returns {string} The text with a blank line inserted before each populated section header.
+ *
+ * @example
+ * cmpEnterInHead('[Section1]\nkey=val\n[Section2]\nkey=val')
+ * // returns '\n[Section1]\nkey=val\n\n[Section2]\nkey=val'
  */
 const cmpEnterInHead = R.replace(patterns.iniFile.iniFileWithKeyInHeader, '\n[')
 

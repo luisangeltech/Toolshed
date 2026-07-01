@@ -3,6 +3,7 @@
 Utility functions for working with objects in JavaScript. This module includes tools for:
 
 - Deep freezing objects (`deepFreeze`)
+- Comparing two objects by key (`diff`)
 - Checking for the presence or absence of arrays and nested objects (`hasntArray`, `hasObj`, `hasntObj`)
 - Converting flat structures into objects (`inObjPairs`)
 - Validating if a value is an object (`isObj`, `isntObj`)
@@ -17,6 +18,16 @@ Recursively freezes an object and its nested structures to make them immutable.
 ```js
 deepFreeze({ a: { b: 2 } });
 // → the entire object is deeply frozen
+```
+
+---
+
+### diff(obj1, obj2)  
+Compares two objects and returns the keys that are either missing from `obj1` or hold a different value than in `obj2`.
+
+```js
+diff({ a: 1, b: 2 }, { a: 1, c: 3 });
+// → ['c', 'b']
 ```
 
 ---
@@ -136,7 +147,7 @@ objects/
 ## 🧪 Dependencies
 
 > [Ramda](https://ramdajs.com/): Functional utilities for composition, filtering, and mapping.
-> [fnNums].isOdd must be defined externally (e.g., `val % 2 !== 0`).
+> `../arrays/index.js` (`isArray`, `hasArray`) and `../types/index.js` (`isOdd`, imported as `fnNums`): internal modules used by `inObjPairs` and the other array-aware helpers.
 
 ## 📜 License
 

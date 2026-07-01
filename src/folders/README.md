@@ -34,22 +34,21 @@ existsAndIsDirectory('./config');
 ---
 
 ### getFiles(directory)
-Gets all files (not directories) within a folder.
+Gets all files (not directories) within a folder. Returns absolute paths (each file name is resolved with `path.resolve`).
 
 ```js
 getFiles('./documentos');
-// → ['documentos/info.txt', 'documentos/img.png']
+// → ['/absolute/path/documentos/info.txt', '/absolute/path/documentos/img.png']
 ```
 
 ---
 
 ### getFilesExcluding(directory, namesToOmit)
-Gets all files in a folder, excluding specific filenames.
+Gets all files in a folder, excluding files whose base name matches an entry in `namesToOmit`.
 
 ```js
-
 getFilesExcluding('./documentos', ['secreto.txt']);
-// → ['documentos/info.txt']
+// → ['/absolute/path/documentos/info.txt']
 ```
 
 ---
@@ -65,7 +64,7 @@ getFilteredFiles(['.txt', '.md'], './notes');
 ---
 
 ### getFilteredFilesExcluding(directory, extensions, namesToOmit)
-Gets files with specific extensions, excluding certain filenames.
+Gets files with specific extensions, excluding files whose base name matches an entry in `namesToOmit`.
 
 ```js
 getFilteredFilesExcluding('./notes', ['.txt'], ['private.txt']);

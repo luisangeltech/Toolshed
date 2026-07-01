@@ -1,6 +1,7 @@
 /**
- * @fileoverview Main entry point for the darckbox library.
- * Re-exports all utility modules: arrays, objects, strings, files, folders, and encoding.
+ * @fileoverview Main entry point for the Toolshed library.
+ * Re-exports all utility modules: arrays, encoding, files, folders, function,
+ * objects, regex, strings, and types.
  * Use this file to access the entire library from a single import.
  */
 
@@ -8,16 +9,20 @@ import * as arrays from './src/arrays/index.js';
 import * as encoding from './src/encoding/index.js';
 import * as files from './src/files/index.js';
 import * as folders from './src/folders/index.js';
+import * as func from './src/function/index.js';
 import * as objects from './src/objects/index.js';
 import * as regex from './src/regex/index.js';
 import * as strings from './src/strings/index.js';
+import * as types from './src/types/index.js';
 
-export const DarckBox = {
+export const Toolshed = {
   arrays,
   encoding,
   files,
   folders,
+  function: func,
   objects,
   regex,
-  strings
+  strings,
+  types
 };

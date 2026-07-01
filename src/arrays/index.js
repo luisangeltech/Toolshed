@@ -1,5 +1,5 @@
 /**
- * @file array/index.js
+ * @file arrays/index.js
  * @fileoverview Utility functions for working with arrays.
  * Includes tools for comparing, filtering, finding differences, and analyzing array contents.
  * 

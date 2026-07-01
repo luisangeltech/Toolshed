@@ -85,7 +85,7 @@ const isFile = file => fs.statSync(file).isFile()
  * @param {string} filePath - The path to the file.
  * @returns {Promise<string>} A promise that resolves with the file contents.
  */
-const readFile = async (filePath) => fs.readFile(filePath, 'utf-8');
+const readFile = async (filePath) => fs.promises.readFile(filePath, 'utf-8');
 
 /**
  * Checks if the file exists in ESP form, or creates it.

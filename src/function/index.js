@@ -7,7 +7,6 @@
  * 
  * @module function
  */
-import * as rgx from '../regex/index';
 import * as R from 'ramda';
 import parser from '@babel/parser';
 
@@ -137,9 +136,28 @@ const pipeEach = function () {
 }
 
 /**
+ * Validates that a value matches the runtime type produced by a given constructor
+ * (e.g. Number, String, Boolean), returning the value if it matches.
+ *
+ * @param {Function} type - A type constructor (e.g. Number, String, Boolean).
+ * @returns {Function} A function that takes a value, validates it, and returns it.
+ * @throws {TypeError} If `type` is not a constructor function or `val` doesn't match it.
+ */
+const checkType = (type) => (val) => {
+  if (typeof type !== 'function') {
+    throw new TypeError('Invalid type definition. Expected a constructor function (e.g. Number, String).');
+  }
+  const matches = typeof val === type.name.toLowerCase() || val instanceof type;
+  if (!matches) {
+    throw new TypeError(`Expected value of type ${type.name}, got ${typeof val}.`);
+  }
+  return val;
+};
+
+/**
  * Tuple type constructor for immutable fixed-size records with runtime type checks.
  *
- * @param {...Function} typeInfo - List of type-checking functions.
+ * @param {...Function} typeInfo - List of type constructors (e.g. Number, String) for each position.
  * @returns {Function} - A constructor for that Tuple type.
  */
 const tuple = function (...typeInfo) {
@@ -172,6 +190,7 @@ const tuple = function (...typeInfo) {
 };
 
 export {
+  checkType,
   debounce,
   eitherFn,
   fork,

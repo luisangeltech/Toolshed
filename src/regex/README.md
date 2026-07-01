@@ -1,6 +1,6 @@
 # 🧰 Regex Utilities
 
-Utilidades avanzadas para trabajar con expresiones regulares, especialmente orientadas al Advanced utilities for working with regular expressions, especially geared toward analyzing and cleaning text from INI files, SQL scripts, file paths, and RDP configurations. This module is divided into functions that help identify, extract, and manipulate specific patterns in text strings.
+Advanced utilities for working with regular expressions, especially geared toward analyzing and cleaning text from INI files, SQL scripts, file paths, and RDP configurations. This module is divided into functions that help identify, extract, and manipulate specific patterns in text strings.
 
 
 ## 📦 Main Exports
@@ -94,17 +94,17 @@ Functions that dynamically generate regular expressions.
 ### `patterns.js`
 Contains precompiled reusable regular expression patterns:
 
-- Patterns for INI comments.
+- Patterns for INI section headers, comments, and key-value pairs.
 - Patterns for SQL (`--` comments, `/* ... */` blocks, `WITH (NOLOCK)` clauses).
-- Path patterns (pathUntilExt, file.pathRoot).
-- RDP patterns (postAbbreviationSuffix, etc).
+- Path patterns (`file.pathWithoutExtension`, `file.pathRoot`, `file.fileExtension`).
+- RDP patterns (`rdp.postAbbreviationSuffix`, etc).
 - Patterns for headerless keys in INI files.
 
 ### `add.js`
 Contains helper functions to add or insert structured content.
 
-Example: `cmpEnterInHead(txt)`
-Inserts comparison markers if not present.
+- `cmpEnterInHead(txt: string): string`
+    Inserts a blank line before every INI section header that is immediately followed by a `key=value` line, so adjacent sections can be matched individually.
 
 
 ## 📁 Structure

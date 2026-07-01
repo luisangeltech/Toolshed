@@ -1,7 +1,7 @@
 {
   "name": "mytools",
   "version": "1.0.0",
-  "description": "\"General Purpose Functional Tools\"",
+  "description": "General purpose functional utility library for JavaScript: array/object/string helpers, INI/SQL text cleaning via regex, file and folder helpers, and encoding utilities.",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -23,18 +23,10 @@
   "dependencies": {
     "@babel/parser": "^7.27.2",
     "chardet": "^0.8.0",
-    "fs": "0.0.1-security",
     "iconv-lite": "^0.5.1",
-    "path": "^0.12.7",
-    "ramda": "^0.27.0",
-    "xlsx": "^0.15.5"
+    "ramda": "^0.27.0"
   },
-  "presets": [
-    "@babel/preset-env"
-  ],
   "devDependencies": {
-    "@babel/preset-env": "^7.27.2",
-    "jest": "^29.7.0",
     "vitest": "^3.1.3"
   }
 }
