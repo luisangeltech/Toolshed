@@ -1,9 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   chunk,
-  diff,
+  symmetricDifference,
   hasArray,
-  isArray,
   removeAllFalsy,
   unique,
 } from '../src/arrays/index';
@@ -25,19 +24,19 @@ describe('Array Utilities', () => {
     });
   });
 
-  describe('diff', () => {
+  describe('symmetricDifference', () => {
     it('should return symmetric difference between two arrays', () => {
-      const result = diff(['a', 'b'], ['a', 'b', 'c']);
+      const result = symmetricDifference(['a', 'b'], ['a', 'b', 'c']);
       expect(result).toEqual(['c']);
     });
 
     it('should return all values if arrays are disjoint', () => {
-      const result = diff(['x', 'y'], ['a', 'b']);
+      const result = symmetricDifference(['x', 'y'], ['a', 'b']);
       expect(result.sort()).toEqual(['a', 'b', 'x', 'y'].sort());
     });
 
     it('should return empty array if arrays are equal', () => {
-      const result = diff(['1', '2'], ['1', '2']);
+      const result = symmetricDifference(['1', '2'], ['1', '2']);
       expect(result).toEqual([]);
     });
   });
@@ -51,17 +50,6 @@ describe('Array Utilities', () => {
     it('should return false if object has no arrays', () => {
       const obj = { a: 1, b: 'string', c: {} };
       expect(hasArray(obj)).toBe(false);
-    });
-  });
-
-  describe('isArray', () => {
-    it('should return true for array', () => {
-      expect(isArray([])).toBe(true);
-    });
-
-    it('should return false for non-array', () => {
-      expect(isArray({})).toBe(false);
-      expect(isArray('string')).toBe(false);
     });
   });
 

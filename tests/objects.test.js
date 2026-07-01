@@ -1,19 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import {
     deepFreeze,
-    hasntArray,
+    diffKeys,
     hasObj,
-    hasntObj,
-    inObjPairs,
+    pairsToObject,
     isObj,
-    isntArray,
-    isntObj,
     objToSqlInserLine,
     objToTxt,
     toQuote
- } from '../src/objects/index.js';  // Fixed import path
+ } from '../src/objects/index.js';
 
-    
+
 describe('deepFreeze', () => {
   it('debe congelar un objeto simple', () => {
     const obj = { a: 1, b: 2 };
@@ -32,21 +29,11 @@ describe('deepFreeze', () => {
   });
 });
 
-describe('hasntArray', () => {
-    it('should return true for an object without arrays', () => {
-        const obj = { name: 'John', age: 30 };
-        expect(hasntArray(obj)).toBe(true);
-    });
-
-    it('should return false for an object containing an array', () => {
-        const obj = { name: 'John', hobbies: ['reading', 'sports'] };
-        expect(hasntArray(obj)).toBe(false);
-    });
-
-    it('should return true for an empty object', () => {
-        const obj = {};
-        expect(hasntArray(obj)).toBe(true);
-    });
+describe('diffKeys', () => {
+  it('debe devolver las claves distintas u omitidas', () => {
+    const result = diffKeys({ a: 1, b: 2 }, { a: 1, c: 3 });
+    expect(result).toEqual(['c', 'b']);
+  });
 });
 
 describe('hasObj', () => {
@@ -61,28 +48,16 @@ describe('hasObj', () => {
   });
 });
 
-describe('hasntObj', () => {
-  it('debe devolver true si el objeto no tiene objetos anidados', () => {
-    const obj = { a: 1, b: 2 };
-    expect(hasntObj(obj)).toBe(true);
-  });
-
-  it('debe devolver false si el objeto tiene un objeto anidado', () => {
-    const obj = { a: 1, b: { c: 2 } };
-    expect(hasntObj(obj)).toBe(false);
-  });
-});
-
-describe('inObjPairs', () => {
+describe('pairsToObject', () => {
   it('debe convertir un array de pares en un objeto', () => {
     const array = ['a', 1, 'b', 2];
-    const result = inObjPairs(array);
+    const result = pairsToObject(array);
     expect(result).toEqual({ a: 1, b: 2 });
   });
 
   it('debe devolver el objeto sin cambios si ya es un objeto', () => {
     const obj = { a: 1, b: 2 };
-    const result = inObjPairs(obj);
+    const result = pairsToObject(obj);
     expect(result).toEqual(obj);
   });
 });
@@ -112,65 +87,25 @@ describe('isObj', () => {
     });
 });
 
-describe('isntArray', () => {
-    it('should return true for an object', () => {
-        const obj = { name: 'John' };
-        expect(isntArray(obj)).toBe(true);
-    });
-
-    it('should return true for a string', () => {
-        const str = 'hello';
-        expect(isntArray(str)).toBe(true);
-    });
-
-    it('should return false for an array', () => {
-        const arr = [1, 2, 3];
-        expect(isntArray(arr)).toBe(false);
-    });
-
-    it('should return true for a number', () => {
-        const num = 42;
-        expect(isntArray(num)).toBe(true);
-    });
-});
-
-describe('isntObj', () => {
-    it('should return false for a plain object', () => {
-        const obj = { name: 'John' };
-        expect(isntObj(obj)).toBe(false);
-    });
-
-    it('should return true for an array', () => {
-        const arr = [1, 2, 3];
-        expect(isntObj(arr)).toBe(true);
-    });
-
-    it('should return true for a string', () => {
-        const str = 'hello';
-        expect(isntObj(str)).toBe(true);
-    });
-
-    it('should return true for a number', () => {
-        const num = 42;
-        expect(isntObj(num)).toBe(true);
-    });
-
-    it('should return true for null', () => {
-        const nullValue = null;
-        expect(isntObj(nullValue)).toBe(true);
-    });
-});
-
 describe('objToSqlInserLine', () => {
-  it('debe convertir un objeto plano en una línea SQL', () => {
+  it('debe convertir un objeto plano en una línea SQL para la tabla dada', () => {
     const obj = { id: 1, name: 'John' };
-    const result = objToSqlInserLine(obj);
-    expect(result).toBe("INSERT INTO TblName (id, name) VALUES (1, 'John');");
+    const result = objToSqlInserLine('Users', obj);
+    expect(result).toBe("INSERT INTO Users (id, name) VALUES (1, 'John');");
+  });
+
+  it('debe poder currificarse por tabla', () => {
+    const insertIntoUsers = objToSqlInserLine('Users');
+    expect(insertIntoUsers({ id: 2, name: 'Jane' })).toBe("INSERT INTO Users (id, name) VALUES (2, 'Jane');");
+  });
+
+  it('debe lanzar TypeError si el nombre de tabla no es un string no vacío', () => {
+    expect(() => objToSqlInserLine('', { id: 1 })).toThrow(TypeError);
+    expect(() => objToSqlInserLine(123, { id: 1 })).toThrow(TypeError);
   });
 
   it('debe devolver null para estructuras no soportadas', () => {
-    const obj = [1, 2, 3];
-    const result = objToSqlInserLine(obj);
+    const result = objToSqlInserLine('Users', 'not an object');
     expect(result).toBeNull();
   });
 });
@@ -185,7 +120,7 @@ describe('objToTxt', () => {
   it('debe manejar objetos anidados correctamente', () => {
     const obj = { a: 1, b: { c: 2 } };
     const result = objToTxt(obj);
-    expect(result).toBe('a:1, b:"{"c":2}"');
+    expect(result).toBe('a:1, b:"c:2"');
   });
 });
 

@@ -2,11 +2,9 @@
  * @file arrays/index.js
  * @fileoverview Utility functions for working with arrays.
  * Includes tools for comparing, filtering, finding differences, and analyzing array contents.
- * 
+ *
  * @module arrays
  */
-
-import * as R from 'ramda';
 
 /**
  * Splits an array into chunks of a given size.
@@ -26,60 +24,45 @@ const chunk = (array, size) => {
 }
 
 /**
- * Returns the symmetric difference between two arrays.
- * Example: diff(['a', 'b'], ['a', 'b', 'c']) => ['c']
- * 
- * @param {Array} arr1 
- * @param {Array} arr2 
+ * Returns the symmetric difference between two arrays: values present in
+ * only one of the two inputs.
+ * Example: symmetricDifference(['a', 'b'], ['a', 'b', 'c']) => ['c']
+ *
+ * @param {Array} arr1
+ * @param {Array} arr2
  * @returns {Array}
  */
-const diff = (arr1, arr2) => {
-    const a = {};
-    const diff = [];
-  
-    for (let i = 0; i < arr1.length; i++) {
-      a[arr1[i]] = true;
+const symmetricDifference = (arr1, arr2) => {
+    const seen = {};
+    const result = [];
+
+    for (const item of arr1) {
+      seen[item] = true;
     }
-  
-    for (let i = 0; i < arr2.length; i++) {
-      if (a[arr2[i]]) {
-        delete a[arr2[i]];
+
+    for (const item of arr2) {
+      if (seen[item]) {
+        delete seen[item];
       } else {
-        a[arr2[i]] = true;
+        seen[item] = true;
       }
     }
-  
-    for (let k in a) {
-      diff.push(k);
+
+    for (const key in seen) {
+      result.push(key);
     }
-  
-    return diff;
+
+    return result;
 }
 
 /**
- * Checks whether an object contains at least one array.
+ * Checks whether an object contains at least one array among its direct
+ * (own, enumerable) property values.
  *
  * @param {Object} objEntry - The object to inspect.
  * @returns {boolean}
  */
-const hasArray = objEntry => {
-    let obj = R.clone(objEntry);
-    for (const key in obj) {
-        if (isArray(obj[key])) return true;
-    }
-    return false;
-};
-
-/**
- * Checks if the provided value is an array.
- *
- * @param {*} val - The value to check.
- * @returns {boolean}
- */
-const isArray = R.pipe(
-    Object.getPrototypeOf,
-    R.equals([])
-);
+const hasArray = objEntry => Object.values(objEntry).some(Array.isArray);
 
 /**
  * Remove all falsy values from an array.
@@ -97,9 +80,8 @@ const unique = (array) => Array.from(new Set(array));
 
 export {
   chunk,
-  diff,
+  symmetricDifference,
   hasArray,
-  isArray,
   removeAllFalsy,
   unique,
 };

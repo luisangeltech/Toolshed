@@ -2,12 +2,13 @@
 
 Utility functions for working with arrays in JavaScript. This module includes tools for:
 
-- Splitting arrays into chunks  (`chunk`)
-- Finding differences (`diff`)
+- Splitting arrays into chunks (`chunk`)
+- Finding the symmetric difference between two arrays (`symmetricDifference`)
 - Removing falsy values (`removeAllFalsy`)
-- Checking if a value is an array (`isArray`)
 - Detecting if an object contains arrays (`hasArray`)
 - Filtering unique values (`unique`)
+
+> ℹ️ **Checking if a value is an array?** Use the native `Array.isArray(value)` — this module no longer ships its own `isArray`. The previous implementation reimplemented `Array.isArray` (less correctly: it threw on `null`/`undefined`) and added no value over the built-in.
 
 ## 🧩 Available Functions
 
@@ -21,35 +22,22 @@ chunk([1, 2, 3, 4, 5], 2);
 
 ---
 
-### `diff(arr1, arr2)`
+### `symmetricDifference(arr1, arr2)`
 Returns the symmetric difference between two arrays (values that are unique to either one).
 
 ```js
-diff(['a', 'b'], ['a', 'b', 'c']);
+symmetricDifference(['a', 'b'], ['a', 'b', 'c']);
 // → ['c']
 ```
 
 ---
 
 ### `hasArray(objEntry)`
-Checks if an object has at least one property that is an array.
+Checks if an object has at least one direct property that is an array.
 
 ```js
 hasArray({ a: 1, b: [2, 3] });
 // → true
-```
-
----
-
-### `isArray(value)`
-Checks whether a given value is an array.
-
-```js
-isArray([1, 2, 3]);
-// → true
-
-isArray('hola');
-// → false
 ```
 
 ---
@@ -82,7 +70,7 @@ array/
 
 ## 🧪 Dependencies
 
-> [Ramda](https://ramdajs.com/): Functional utilities for composition, filtering, and mapping.
+None — this module is pure native JavaScript.
 
 ---
 

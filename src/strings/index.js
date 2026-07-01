@@ -6,7 +6,6 @@
  * @module strings
  */
 import * as patt from '../regex/patterns'
-import * as R from 'ramda';
 
 /**
  * Converts a string to camelCase.
@@ -83,8 +82,7 @@ const compare = (text1, text2) => {
     // Genera patrones desde más largos a más cortos
     for (let len = maxLen; len > 0; len--) {
       for (let start = 0; start <= maxLen - len; start++) {
-        const patternWords = R.slice(start, start + len, words1);
-        const pattern = R.join(' ', patternWords);
+        const pattern = words1.slice(start, start + len).join(' ');
         const index = text2.indexOf(pattern);
 
         if (index >= 0) {
@@ -96,7 +94,7 @@ const compare = (text1, text2) => {
     return null;
   };
 
-  if (R.isEmpty(text1) || R.isEmpty(text2)) {
+  if (text1.length === 0 || text2.length === 0) {
     return {
       differences1: text1 ? [text1] : [],
       differences2: text2 ? [text2] : [],
@@ -104,7 +102,7 @@ const compare = (text1, text2) => {
     };
   }
 
-  const words1 = R.split(' ', text1);
+  const words1 = text1.split(' ');
   const match = findPattern(words1, text2);
 
   if (!match) {
@@ -117,19 +115,19 @@ const compare = (text1, text2) => {
 
   const { pattern, start, len, index } = match;
 
-  const before1 = R.join(' ', R.slice(0, start, words1));
-  const after1 = R.join(' ', R.slice(start + len, Infinity, words1));
+  const before1 = words1.slice(0, start).join(' ');
+  const after1 = words1.slice(start + len).join(' ');
 
-  const before2 = R.trim(text2.slice(0, index));
-  const after2 = R.trim(text2.slice(index + pattern.length));
+  const before2 = text2.slice(0, index).trim();
+  const after2 = text2.slice(index + pattern.length).trim();
 
   const diffBefore = compare(before1, before2);
   const diffAfter = compare(after1, after2);
 
   return {
-    differences1: R.concat(diffBefore.differences1, diffAfter.differences1),
-    differences2: R.concat(diffBefore.differences2, diffAfter.differences2),
-    coincidences: R.concat(diffBefore.coincidences, R.concat([pattern], diffAfter.coincidences))
+    differences1: [...diffBefore.differences1, ...diffAfter.differences1],
+    differences2: [...diffBefore.differences2, ...diffAfter.differences2],
+    coincidences: [...diffBefore.coincidences, pattern, ...diffAfter.coincidences]
   };
 };
 
