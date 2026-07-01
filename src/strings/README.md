@@ -81,9 +81,6 @@ string/
 ```
 
 ## 🧪 Dependencias
-> `../regex/patterns.js`: provee el patrón `string.wordSplit` usado por `camelCase` y `kebabCase` para dividir palabras.
+> Ninguna. El patrón `wordSplit` usado por `camelCase` y `kebabCase` para dividir palabras es una constante local del módulo (antes vivía en `regex/patterns.js`, que se extrajo a `packages/ini-toolkit`; se movió aquí porque es un patrón genérico de strings, no de INI/SQL/RDP).
 
-Este módulo ya no depende de Ramda — `compare()` usaba `R.slice`/`R.join`/`R.split`/`R.trim`/`R.concat` para operaciones triviales de string/array que ahora son sus equivalentes nativos (`.slice()`, `.join()`, `.split()`, `.trim()`, spread).
-
-## 📜 Licencia
-© MIT - Utilidades modulares para manipulación y comparación de texto en JavaScript.
+Este módulo ya no depende de Ramda — `compare()` usaba `R.slice`/`R.join`/`R.split`/`R.trim`/`R.concat` para operaciones triviales de string/array que ahora son sus equivalentes nativos (`.

@@ -2,7 +2,7 @@
 
 **A functional utility library for JavaScript, based on pure functions and functional composition with [Ramda](https://ramdajs.com/).**
 
-> 📦 Modular, extensible, and focused on immutability. Each module targets a specific category such as strings, objects, regex, files, arrays, etc.
+> 📦 Modular, extensible, and focused on immutability. Each module targets a specific category such as strings, objects, files, arrays, etc.
 
 ---
 
@@ -62,7 +62,6 @@ Each module includes its own `README.md` inside its respective folder with more 
 | folders  | Folder exploration and manipulation.                         |
 | function | Currying, composition, and functional transformations.       |
 | objects  | Object inspection, comparison, and conversion to text/SQL.   |
-| regex    | Cleaning, extracting, and dynamic regex construction for INI, SQL, and file-path text. |
 | strings  | Format conversion, analysis, and text comparison.            |
 | types    | Type-checking predicates (currently: numeric parity).        |
 
@@ -72,18 +71,22 @@ Each module includes its own `README.md` inside its respective folder with more 
 
 ```
 Toolshed/
-├── arrays/
-├── encoding/
-├── files/
-├── folders/
-├── function/
-├── objects/
-├── regex/
-├── strings/
-├── types/
-├── index.js       # Main exporter of all modules
-└── README.md      # This file
+├── src/
+│   ├── arrays/
+│   ├── encoding/
+│   ├── files/
+│   ├── folders/
+│   ├── function/
+│   ├── objects/
+│   ├── strings/
+│   └── types/
+├── packages/
+│   └── ini-toolkit/   # Standalone INI/SQL/RDP parsing package (@craken420/ini-toolkit)
+├── index.js           # Main exporter of all modules
+└── README.md          # This file
 ```
+
+> The former `regex` module (INI/SQL/RDP parsing) has been extracted into its own package at `packages/ini-toolkit`, since it's a domain-specific parser unrelated to this library's general-purpose utilities. See `packages/ini-toolkit/README.md`.
 
 Each folder contains:
 

@@ -2,10 +2,22 @@
  * @file strings/index.js
  * @fileoverview Text comparison utilities for detecting word-level similarities and differences.
  * Ideal for linguistic analysis, version tracking, or text validation in JavaScript applications.
- * 
+ *
  * @module strings
  */
-import * as patt from '../regex/patterns'
+
+/**
+ * Splits a string into "words" at spaces, underscores, hyphens, camelCase
+ * boundaries, and letter/digit boundaries.
+ *
+ * @example
+ * 'hello_world'        → ['hello', 'world']
+ * 'XMLHttpRequest'     → ['XML', 'Http', 'Request']
+ * 'get-User-By-ID'     → ['get', 'User', 'By', 'ID']
+ * 'user123Name'        → ['user', '123', 'Name']
+ * '123Name_value'      → ['123', 'Name', 'value']
+ */
+const wordSplit = /[ _-]+|(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=\d)|(?<=\d)(?=[A-Za-z])/;
 
 /**
  * Converts a string to camelCase.
@@ -14,7 +26,7 @@ import * as patt from '../regex/patterns'
  */
 const camelCase = (str) => {
   return str
-    .split(patt.string.wordSplit)
+    .split(wordSplit)
     .filter(Boolean)
     .map((word, index) =>
       index === 0
@@ -180,7 +192,7 @@ const getTrailingStringDifference = (strA, strB) => {
  */
 const kebabCase = (str) => {
   return str
-    .split(patt.string.wordSplit)
+    .split(wordSplit)
     .filter(Boolean)
     .map(word => word.toLowerCase())
     .join('-');
