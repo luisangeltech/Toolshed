@@ -38,7 +38,7 @@ const iniFile = {
     /**
      * Matches comment lines in Intelisis config files.
      */
-    comments: /^;.*?/gm,
+    comments: /([ \t]*)([;#].*)$/gm,
 
     /**
      * Captures the filename from an INI header path.
