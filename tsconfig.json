@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2020"],
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true,
+    "allowJs": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src", "index.js"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "tests",
+    "packages",
+    "coverage",
+    "src/array/index.js",
+    "src/object/index.js",
+    "src/fp/index.js"
+  ]
+}
