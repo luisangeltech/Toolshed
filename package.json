@@ -1,12 +1,31 @@
 {
-  "name": "mytools",
-  "version": "1.0.0",
-  "description": "General purpose functional utility library for JavaScript: array/object/string helpers, file and folder helpers, and encoding utilities.",
-  "main": "index.js",
+  "name": "@luisangeltech/toolshed",
+  "version": "0.1.0",
+  "description": "A pragmatic, functional-first utility library for JavaScript: array/object/string helpers, validation, math, filesystem, and encoding utilities.",
   "type": "module",
-  "workspaces": [
-    "packages/*"
+  "main": "./index.js",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js",
+    "./array": "./src/array/index.js",
+    "./object": "./src/object/index.js",
+    "./string": "./src/string/index.js",
+    "./fp": "./src/fp/index.js",
+    "./validation": "./src/validation/index.js",
+    "./math": "./src/math/index.js",
+    "./fs": "./src/fs/index.js",
+    "./encoding": "./src/encoding/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "README.md",
+    "LICENSE"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "vitest"
   },
@@ -15,10 +34,22 @@
     "nodejs",
     "utilities",
     "functional",
-    "ramda"
+    "ramda",
+    "esm"
   ],
   "author": "Luis Angel Peña Zuñiga",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luisangeltech/Toolshed.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luisangeltech/Toolshed/issues"
+  },
+  "homepage": "https://github.com/luisangeltech/Toolshed#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@babel/parser": "^7.27.2",
     "chardet": "^0.8.0",
