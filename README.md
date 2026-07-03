@@ -7,8 +7,6 @@
 
 A pragmatic, functional-first utility library for JavaScript: array/object/string helpers, validation, math, filesystem, and encoding utilities.
 
-> **Not published to npm yet.** This repository is in the final stretch of a restructuring pass (see [ROADMAP.md](./ROADMAP.md)) before its first publish.
-
 ## What Toolshed is (and isn't)
 
 Toolshed is a personal, curated toolkit of functions that have earned their place by being genuinely useful in real projects — not a Lodash/Ramda replacement, and not an attempt at completeness. If a native JS one-liner does the job, Toolshed uses the native one-liner; [Ramda](https://ramdajs.com/) is used only where it earns its keep — real curry/pipe/partial-application, not as a style choice. If a function needs a comment to explain what its type signature means, that's treated as a sign the function (or the type) needs to be simpler, not that the comment needs to be longer.
@@ -74,7 +72,7 @@ Each domain has its own README with full examples: [array](./src/array/README.md
 ### `array`
 
 | Function              | Signature                  | Example                                                  |
-| --------------------- | -------------------------- | -------------------------------------------------------- |
+| ---------------------- | ------------------------- | -------------------------------------------------------- |
 | `chunk`               | `(array, size) => Array[]` | `chunk([1,2,3,4],2)` → `[[1,2],[3,4]]`                   |
 | `symmetricDifference` | `(arr1, arr2) => string[]` | `symmetricDifference(['a','b'],['a','b','c'])` → `['c']` |
 | `hasArray`            | `(objEntry) => boolean`    | `hasArray({a:1,b:[2,3]})` → `true`                       |
@@ -84,7 +82,7 @@ Each domain has its own README with full examples: [array](./src/array/README.md
 ### `object`
 
 | Function            | Signature                        | Example                                                                      |
-| ------------------- | -------------------------------- | ---------------------------------------------------------------------------- |
+| ------------------- | --------------------------------- | ----------------------------------------------------------------------------- |
 | `deepFreeze`        | `(obj) => obj`                   | Recursively freezes `obj` and returns it.                                    |
 | `diffKeys`          | `(obj1, obj2) => string[]`       | `diffKeys({a:1,b:2},{a:1,c:3})` → `['c','b']`                                |
 | `hasObj`            | `(obj) => boolean`               | `hasObj({a:1,b:{c:2}})` → `true`                                             |
@@ -96,7 +94,7 @@ Each domain has its own README with full examples: [array](./src/array/README.md
 ### `string`
 
 | Function                      | Signature                                                      | Example                                       |
-| ----------------------------- | -------------------------------------------------------------- | --------------------------------------------- |
+| ------------------------------ | --------------------------------------------------------------- | ---------------------------------------------- |
 | `camelCase`                   | `(str) => string`                                              | `camelCase('hola mundo')` → `'holaMundo'`     |
 | `capitalize`                  | `(str) => string`                                              | `capitalize('hola')` → `'Hola'`               |
 | `kebabCase`                   | `(str) => string`                                              | `kebabCase('Hola Mundo')` → `'hola-mundo'`    |
@@ -107,7 +105,7 @@ Each domain has its own README with full examples: [array](./src/array/README.md
 ### `fp`
 
 | Function      | Signature                                | Example                                                |
-| ------------- | ---------------------------------------- | ------------------------------------------------------ |
+| ------------- | ------------------------------------------ | -------------------------------------------------------- |
 | `debounce`    | `(fn, wait) => Function`                 | debounced wrapper around `fn`                          |
 | `eitherFn`    | `(fn1, fn2, val) => unknown` (curried)   | first truthy result of `fn1(val)` / `fn2(val)`         |
 | `fork`        | `(fnJoin, fn1, fn2) => (val) => unknown` | applies `fn1`/`fn2` to `val`, merges via `fnJoin`      |
@@ -118,7 +116,7 @@ Each domain has its own README with full examples: [array](./src/array/README.md
 ### `validation`
 
 | Function     | Signature                                 | Example                                                 |
-| ------------ | ----------------------------------------- | ------------------------------------------------------- |
+| ------------ | ------------------------------------------ | --------------------------------------------------------- |
 | `isObj`      | `(val) => val is Record<string, unknown>` | `isObj({a:1})` → `true`                                 |
 | `isFunction` | `(val) => val is Function`                | `isFunction(() => {})` → `true`                         |
 | `checkType`  | `(type) => (val) => val`                  | `checkType(Number)(42)` → `42`, else throws `TypeError` |
@@ -127,14 +125,14 @@ Each domain has its own README with full examples: [array](./src/array/README.md
 ### `math`
 
 | Function | Signature          | Example              |
-| -------- | ------------------ | -------------------- |
+| -------- | ------------------- | --------------------- |
 | `isOdd`  | `(val) => boolean` | `isOdd(3)` → `true`  |
 | `isEven` | `(val) => boolean` | `isEven(4)` → `true` |
 
 ### `fs`
 
 | Function                                                                            | Signature                                                      | Example                                             |
-| ----------------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------- |
 | `checkAndCreateFile` / `deleteIfEmpty` / `isFile` / `existsAndIsFile`               | file-level checks/ops                                          | see [fs README](./src/fs/README.md)                 |
 | `readFile` / `writeFile`                                                            | `(path[, data]) => Promise`                                    | async read/write                                    |
 | `withSuffix` / `withSuffixCheckAndCreate`                                           | `(suffix, dir, file) => path`                                  | build/create a sibling file with a different suffix |
@@ -147,7 +145,7 @@ Each domain has its own README with full examples: [array](./src/array/README.md
 ### `encoding`
 
 | Function                                                | Signature                                   | Example                   |
-| ------------------------------------------------------- | ------------------------------------------- | ------------------------- |
+| --------------------------------------------------------- | --------------------------------------------- | --------------------------- |
 | `base64Encode` / `base64Decode`                         | `(str) => string`                           | round-trip Base64         |
 | `encodeEntity` / `decodeEntity`                         | `(str) => string`                           | numeric HTML entities     |
 | `detectFileEncoding`                                    | `(filePath) => string`                      | e.g. `'latin1'`           |
@@ -198,7 +196,7 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/); com
 
 ## Roadmap
 
-Toolshed is being brought up to a professional, publishable standard in phases — folder restructuring by domain, a pragmatic TypeScript migration (core modules first), full lint/test/CI tooling, and this README. The full audit, rationale, and phase-by-phase execution log live in [ROADMAP.md](./ROADMAP.md). Short version of what's left: TypeScript for the remaining domains (`string`, `validation`, `math`, `fs`, `encoding`), then the first `npm publish`.
+Toolshed was brought up to a professional, publishable standard in phases — folder restructuring by domain, a pragmatic TypeScript migration, full lint/test/CI tooling, and this README — before its first `npm publish` (`0.1.0`). The full audit, rationale, and phase-by-phase execution log live in [ROADMAP.md](./ROADMAP.md).
 
 ## Contributing
 
