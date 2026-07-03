@@ -3,5 +3,5 @@
 /dist
 /coverage
 
-# Sub-packages under packages/ are standalone repos, not tracked by DarkBox itself.
+# Sub-packages under packages/ are standalone repos, not tracked by Toolshed itself.
 /packages/
