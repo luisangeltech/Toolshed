@@ -74,7 +74,8 @@ const isFile = (file: string): boolean => fs.statSync(file).isFile();
  * @param filePath - The path to the file.
  * @returns A promise that resolves with the file contents.
  */
-const readFile = async (filePath: string): Promise<string> => fs.promises.readFile(filePath, 'utf-8');
+const readFile = async (filePath: string): Promise<string> =>
+  fs.promises.readFile(filePath, 'utf-8');
 
 /**
  * Writes text to a file asynchronously, creating or overwriting it.
@@ -112,8 +113,9 @@ const withSuffix = R.curry((suffix: string, dir: string, file: string): string =
  * @param file - Original file.
  * @returns
  */
-const withSuffixCheckAndCreate = R.curry((suffix: string, dir: string, file: string): FileCheckResult =>
-  checkAndCreateFile(withSuffix(suffix, dir, file))
+const withSuffixCheckAndCreate = R.curry(
+  (suffix: string, dir: string, file: string): FileCheckResult =>
+    checkAndCreateFile(withSuffix(suffix, dir, file))
 );
 
 export {

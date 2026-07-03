@@ -14,7 +14,7 @@ import { isFunction } from '../validation/index.js';
  * @param {Function} func The function whose name to retrieve.
  * @returns {string} The name of the function, or an empty string if it is an anonymous function.
  */
-const getFnName = func => {
+const getFnName = (func) => {
   if (!isFunction(func)) throw new TypeError('"func" must be a function.');
 
   // ECMAScript 2015
@@ -26,7 +26,7 @@ const getFnName = func => {
   const fnStr = func.toString().substr('function '.length);
   const result = fnStr.substr(0, fnStr.indexOf('('));
   return result;
-}
+};
 
 /**
  * Gets the function parameter names as an Array.
@@ -42,7 +42,7 @@ function getArgNames(fn) {
   const code = fn.toString();
   const ast = parser.parse(`(${code})`, {
     sourceType: 'unambiguous',
-    plugins: ['jsx']
+    plugins: ['jsx'],
   });
 
   const params =
@@ -58,11 +58,15 @@ function getArgNames(fn) {
       case 'RestElement':
         return '...' + extract(param.argument);
       case 'ObjectPattern':
-        return '{' + param.properties.map(p =>
-          p.key?.name || p.argument?.name || '?'
-        ).join(', ') + '}';
+        return (
+          '{' + param.properties.map((p) => p.key?.name || p.argument?.name || '?').join(', ') + '}'
+        );
       case 'ArrayPattern':
-        return '[' + param.elements.map(e => extract(e || { type: 'Identifier', name: '?' })).join(', ') + ']';
+        return (
+          '[' +
+          param.elements.map((e) => extract(e || { type: 'Identifier', name: '?' })).join(', ') +
+          ']'
+        );
       default:
         return '?';
     }
@@ -71,7 +75,4 @@ function getArgNames(fn) {
   return params.map(extract);
 }
 
-export {
-  getFnName,
-  getArgNames
-};
+export { getFnName, getArgNames };

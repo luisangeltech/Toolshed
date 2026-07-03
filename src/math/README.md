@@ -5,12 +5,14 @@ Small numeric predicates.
 ## 🧩 Available Functions
 
 ### `isOdd(val)`
+
 ```js
 isOdd(3);
 // → true
 ```
 
 ### `isEven(val)`
+
 ```js
 isEven(4);
 // → true

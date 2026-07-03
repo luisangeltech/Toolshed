@@ -29,5 +29,5 @@ export const Toolshed = {
   validation,
   math,
   fs,
-  encoding
+  encoding,
 };

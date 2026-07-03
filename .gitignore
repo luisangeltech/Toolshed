@@ -1,6 +1,7 @@
 \node_modules
 \package-lock.json
 /dist
+/coverage
 
 # Sub-packages under packages/ are standalone repos, not tracked by DarkBox itself.
 /packages/

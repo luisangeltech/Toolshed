@@ -51,7 +51,11 @@ const eitherFn = R.curry(
  * @returns
  */
 const fork =
-  (fnJoin: (a: unknown, b: unknown) => unknown, fn1: (val: unknown) => unknown, fn2: (val: unknown) => unknown) =>
+  (
+    fnJoin: (a: unknown, b: unknown) => unknown,
+    fn1: (val: unknown) => unknown,
+    fn2: (val: unknown) => unknown
+  ) =>
   (val: unknown): unknown =>
     fnJoin(fn1(val), fn2(val));
 

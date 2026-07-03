@@ -1,14 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import {
-    deepFreeze,
-    diffKeys,
-    hasObj,
-    pairsToObject,
-    objToSqlInserLine,
-    objToTxt,
-    toQuote
- } from '../src/object/index.js';
-
+  deepFreeze,
+  diffKeys,
+  hasObj,
+  pairsToObject,
+  objToSqlInserLine,
+  objToTxt,
+  toQuote,
+} from '../src/object/index.js';
 
 describe('deepFreeze', () => {
   it('debe congelar un objeto simple', () => {
@@ -70,7 +69,9 @@ describe('objToSqlInserLine', () => {
 
   it('debe poder currificarse por tabla', () => {
     const insertIntoUsers = objToSqlInserLine('Users');
-    expect(insertIntoUsers({ id: 2, name: 'Jane' })).toBe("INSERT INTO Users (id, name) VALUES (2, 'Jane');");
+    expect(insertIntoUsers({ id: 2, name: 'Jane' })).toBe(
+      "INSERT INTO Users (id, name) VALUES (2, 'Jane');"
+    );
   });
 
   it('debe lanzar TypeError si el nombre de tabla no es un string no vacío', () => {

@@ -145,7 +145,10 @@ const objToSqlInserLine = R.curry((tableName: string, obj: unknown) =>
 
     const get = (obj: unknown): string | string[] | null => {
       if (typeof obj == 'object' && obj !== null && !R.isEmpty(obj) && !R.isNil(obj))
-        if (Array.isArray(obj) && (hasArray(obj as unknown as PlainObject) || hasObj(obj as unknown as PlainObject)))
+        if (
+          Array.isArray(obj) &&
+          (hasArray(obj as unknown as PlainObject) || hasObj(obj as unknown as PlainObject))
+        )
           return R.uniq(R.map(get, obj));
         else if (isObj(obj)) return toLine(obj as PlainObject);
         else if (

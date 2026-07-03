@@ -115,14 +115,14 @@ describe('directories.js', () => {
 
   it('listDirEntries returns every entry, files and directories alike', () => {
     const entries = listDirEntries(FIXTURES_DIR);
-    expect(entries.some(e => e.endsWith('file1.txt'))).toBe(true);
-    expect(entries.some(e => e.endsWith('README.md'))).toBe(true);
+    expect(entries.some((e) => e.endsWith('file1.txt'))).toBe(true);
+    expect(entries.some((e) => e.endsWith('README.md'))).toBe(true);
   });
 
   it('getFiles returns only files, not directories', () => {
     const files = getFiles(FIXTURES_DIR);
-    expect(files.some(f => f.endsWith('file1.txt'))).toBe(true);
-    expect(files.every(f => fs.statSync(f).isFile())).toBe(true);
+    expect(files.some((f) => f.endsWith('file1.txt'))).toBe(true);
+    expect(files.every((f) => fs.statSync(f).isFile())).toBe(true);
   });
 
   it('getFiles throws for a nonexistent directory', () => {
@@ -131,28 +131,32 @@ describe('directories.js', () => {
 
   it('getFilesExcluding omits the given base names', () => {
     const result = getFilesExcluding(FIXTURES_DIR, ['file1.txt', 'ignore.me']);
-    expect(result.some(f => f.endsWith('file1.txt'))).toBe(false);
-    expect(result.some(f => f.endsWith('ignore.me'))).toBe(false);
-    expect(result.some(f => f.endsWith('file2.txt'))).toBe(true);
+    expect(result.some((f) => f.endsWith('file1.txt'))).toBe(false);
+    expect(result.some((f) => f.endsWith('ignore.me'))).toBe(false);
+    expect(result.some((f) => f.endsWith('file2.txt'))).toBe(true);
   });
 
   it('getFilteredFiles returns only files with the given extensions', () => {
     const result = getFilteredFiles(['.txt', '.md'], FIXTURES_DIR);
-    expect(result.every(f => ['.txt', '.md'].includes(path.extname(f)))).toBe(true);
-    expect(result.some(f => f.endsWith('README.md'))).toBe(true);
-    expect(result.some(f => f.endsWith('ignore.me'))).toBe(false);
+    expect(result.every((f) => ['.txt', '.md'].includes(path.extname(f)))).toBe(true);
+    expect(result.some((f) => f.endsWith('README.md'))).toBe(true);
+    expect(result.some((f) => f.endsWith('ignore.me'))).toBe(false);
   });
 
   it('getFilteredFilesExcluding combines both filters', () => {
-    const result = getFilteredFilesExcluding(FIXTURES_DIR, ['.txt', '.md'], ['file2.txt', 'README.md']);
-    expect(result.some(f => f.endsWith('file2.txt'))).toBe(false);
-    expect(result.some(f => f.endsWith('README.md'))).toBe(false);
-    expect(result.some(f => f.endsWith('file1.txt'))).toBe(true);
+    const result = getFilteredFilesExcluding(
+      FIXTURES_DIR,
+      ['.txt', '.md'],
+      ['file2.txt', 'README.md']
+    );
+    expect(result.some((f) => f.endsWith('file2.txt'))).toBe(false);
+    expect(result.some((f) => f.endsWith('README.md'))).toBe(false);
+    expect(result.some((f) => f.endsWith('file1.txt'))).toBe(true);
   });
 
   it('listFiles returns file names (not full paths)', async () => {
     const names = await listFiles(FIXTURES_DIR);
     expect(names).toContain('file1.txt');
-    expect(names.every(n => typeof n === 'string' && !n.includes(path.sep))).toBe(true);
+    expect(names.every((n) => typeof n === 'string' && !n.includes(path.sep))).toBe(true);
   });
 });

@@ -13,7 +13,8 @@ Utility functions for working with objects in JavaScript. This module includes t
 
 ## 🧩 Available Functions
 
-### deepFreeze(obj)  
+### deepFreeze(obj)
+
 Recursively freezes an object and its nested structures to make them immutable.
 
 ```js
@@ -23,7 +24,8 @@ deepFreeze({ a: { b: 2 } });
 
 ---
 
-### diffKeys(obj1, obj2)  
+### diffKeys(obj1, obj2)
+
 Compares two objects and returns the keys that are either missing from `obj1` or hold a different value than in `obj2`.
 
 ```js
@@ -33,7 +35,8 @@ diffKeys({ a: 1, b: 2 }, { a: 1, c: 3 });
 
 ---
 
-### hasObj(obj)  
+### hasObj(obj)
+
 Checks if an object contains at least one nested object among its direct property values.
 
 ```js
@@ -43,7 +46,8 @@ hasObj({ a: 1, b: { c: 2 } });
 
 ---
 
-### pairsToObject(entry)  
+### pairsToObject(entry)
+
 Converts a flat array of alternating key/value pairs into an object. An object input is returned as-is. An array of arrays (grouped pairs) is converted recursively, one object per group.
 
 ```js
@@ -56,7 +60,8 @@ pairsToObject({ a: 1, b: 2 });
 
 ---
 
-### objToSqlInserLine(tableName, obj)  
+### objToSqlInserLine(tableName, obj)
+
 Converts a plain object or array into an SQL `INSERT INTO` line for `tableName`. Curried, so it can be partially applied per table. Values are inlined as literal SQL text (not parameterized) — intended for quick prototyping or generating static insert scripts, not for building queries from untrusted input.
 
 ```js
@@ -70,7 +75,8 @@ insertIntoUsers({ name: 'Bob', age: 25 });
 
 ---
 
-### objToTxt(obj)  
+### objToTxt(obj)
+
 Converts a plain (optionally nested) object into a text string like `key1:value1, key2:value2`. Strings are quoted, nested plain objects are recursively converted and quoted, `null`/`undefined` become `null`.
 
 ```js
@@ -83,7 +89,8 @@ objToTxt({ a: 1, b: { c: 2 } });
 
 ---
 
-### toQuote(val)  
+### toQuote(val)
+
 Wraps strings in quotes and recursively applies the same quoting to arrays/objects. `null`/`undefined` become the string `'Object:null'`.
 
 ```js

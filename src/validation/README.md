@@ -5,6 +5,7 @@ Runtime type-checking predicates and guards, used both internally by other Tools
 ## 🧩 Available Functions
 
 ### `isObj(val)`
+
 Checks if a value is a plain object (not an array, not `null`, not a function, not a class instance).
 
 ```js
@@ -18,6 +19,7 @@ isObj([1, 2]);
 ---
 
 ### `isFunction(val)`
+
 Checks if a value is a function.
 
 ```js
@@ -28,6 +30,7 @@ isFunction(() => {});
 ---
 
 ### `checkType(type)`
+
 Returns a validator for a given constructor (`Number`, `String`, `Boolean`, etc.). Throws `TypeError` if the value doesn't match; returns the value otherwise.
 
 ```js
@@ -41,6 +44,7 @@ checkType(String)(42);
 ---
 
 ### `tuple(...typeInfo)`
+
 Creates an immutable, fixed-size, runtime-checked tuple constructor.
 
 ```js

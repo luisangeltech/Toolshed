@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as fnString from '../src/string/index.js';
 
-
 describe('Text Utilities', () => {
   describe('compare', () => {
     it('should find common fragments and differences', () => {
@@ -39,10 +38,7 @@ describe('Text Utilities', () => {
       const length = 2;
 
       const result = fnString.findUnmatchedPhrases(text1, text2, length);
-      expect(result).toEqual([
-        'gato negro',
-        'negro se',
-      ]);
+      expect(result).toEqual(['gato negro', 'negro se']);
     });
 
     it('should return only 3-word fragments from text1 not found in text2', () => {

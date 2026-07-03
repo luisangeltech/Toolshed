@@ -73,84 +73,84 @@ Each domain has its own README with full examples: [array](./src/array/README.md
 
 ### `array`
 
-| Function | Signature | Example |
-|---|---|---|
-| `chunk` | `(array, size) => Array[]` | `chunk([1,2,3,4],2)` → `[[1,2],[3,4]]` |
+| Function              | Signature                  | Example                                                  |
+| --------------------- | -------------------------- | -------------------------------------------------------- |
+| `chunk`               | `(array, size) => Array[]` | `chunk([1,2,3,4],2)` → `[[1,2],[3,4]]`                   |
 | `symmetricDifference` | `(arr1, arr2) => string[]` | `symmetricDifference(['a','b'],['a','b','c'])` → `['c']` |
-| `hasArray` | `(objEntry) => boolean` | `hasArray({a:1,b:[2,3]})` → `true` |
-| `removeAllFalsy` | `(arr) => Array` | `removeAllFalsy([0,1,false,2])` → `[1,2]` |
-| `unique` | `(array) => Array` | `unique([1,2,2,3])` → `[1,2,3]` |
+| `hasArray`            | `(objEntry) => boolean`    | `hasArray({a:1,b:[2,3]})` → `true`                       |
+| `removeAllFalsy`      | `(arr) => Array`           | `removeAllFalsy([0,1,false,2])` → `[1,2]`                |
+| `unique`              | `(array) => Array`         | `unique([1,2,2,3])` → `[1,2,3]`                          |
 
 ### `object`
 
-| Function | Signature | Example |
-|---|---|---|
-| `deepFreeze` | `(obj) => obj` | Recursively freezes `obj` and returns it. |
-| `diffKeys` | `(obj1, obj2) => string[]` | `diffKeys({a:1,b:2},{a:1,c:3})` → `['c','b']` |
-| `hasObj` | `(obj) => boolean` | `hasObj({a:1,b:{c:2}})` → `true` |
-| `pairsToObject` | `(entry) => Object` | `pairsToObject(['a',1,'b',2])` → `{a:1,b:2}` |
+| Function            | Signature                        | Example                                                                      |
+| ------------------- | -------------------------------- | ---------------------------------------------------------------------------- |
+| `deepFreeze`        | `(obj) => obj`                   | Recursively freezes `obj` and returns it.                                    |
+| `diffKeys`          | `(obj1, obj2) => string[]`       | `diffKeys({a:1,b:2},{a:1,c:3})` → `['c','b']`                                |
+| `hasObj`            | `(obj) => boolean`               | `hasObj({a:1,b:{c:2}})` → `true`                                             |
+| `pairsToObject`     | `(entry) => Object`              | `pairsToObject(['a',1,'b',2])` → `{a:1,b:2}`                                 |
 | `objToSqlInserLine` | `(tableName) => (obj) => string` | `objToSqlInserLine('Users',{id:1})` → `"INSERT INTO Users (id) VALUES (1);"` |
-| `objToTxt` | `(obj) => string` | `objToTxt({a:1,b:'x'})` → `'a:1, b:"x"'` |
-| `toQuote` | `(val) => unknown` | `toQuote('hi')` → `'"hi"'` |
+| `objToTxt`          | `(obj) => string`                | `objToTxt({a:1,b:'x'})` → `'a:1, b:"x"'`                                     |
+| `toQuote`           | `(val) => unknown`               | `toQuote('hi')` → `'"hi"'`                                                   |
 
 ### `string`
 
-| Function | Signature | Example |
-|---|---|---|
-| `camelCase` | `(str) => string` | `camelCase('hola mundo')` → `'holaMundo'` |
-| `capitalize` | `(str) => string` | `capitalize('hola')` → `'Hola'` |
-| `kebabCase` | `(str) => string` | `kebabCase('Hola Mundo')` → `'hola-mundo'` |
-| `compare` | `(text1, text2) => {differences1, differences2, coincidences}` | word-level phrase comparison |
-| `findUnmatchedPhrases` | `(text1, text2, length) => string[]` | N-word phrases in `text1` absent from `text2` |
-| `getTrailingStringDifference` | `(strA, strB) => string` | trailing suffix unique to the longer string |
+| Function                      | Signature                                                      | Example                                       |
+| ----------------------------- | -------------------------------------------------------------- | --------------------------------------------- |
+| `camelCase`                   | `(str) => string`                                              | `camelCase('hola mundo')` → `'holaMundo'`     |
+| `capitalize`                  | `(str) => string`                                              | `capitalize('hola')` → `'Hola'`               |
+| `kebabCase`                   | `(str) => string`                                              | `kebabCase('Hola Mundo')` → `'hola-mundo'`    |
+| `compare`                     | `(text1, text2) => {differences1, differences2, coincidences}` | word-level phrase comparison                  |
+| `findUnmatchedPhrases`        | `(text1, text2, length) => string[]`                           | N-word phrases in `text1` absent from `text2` |
+| `getTrailingStringDifference` | `(strA, strB) => string`                                       | trailing suffix unique to the longer string   |
 
 ### `fp`
 
-| Function | Signature | Example |
-|---|---|---|
-| `debounce` | `(fn, wait) => Function` | debounced wrapper around `fn` |
-| `eitherFn` | `(fn1, fn2, val) => unknown` (curried) | first truthy result of `fn1(val)` / `fn2(val)` |
-| `fork` | `(fnJoin, fn1, fn2) => (val) => unknown` | applies `fn1`/`fn2` to `val`, merges via `fnJoin` |
-| `pipeEach` | `(...funcs) => (val) => void` | runs every function against `val`, for side effects |
-| `getFnName` | `(func) => string` | function's own name |
-| `getArgNames` | `(func) => string[]` | parameter names, including destructuring/rest/defaults |
+| Function      | Signature                                | Example                                                |
+| ------------- | ---------------------------------------- | ------------------------------------------------------ |
+| `debounce`    | `(fn, wait) => Function`                 | debounced wrapper around `fn`                          |
+| `eitherFn`    | `(fn1, fn2, val) => unknown` (curried)   | first truthy result of `fn1(val)` / `fn2(val)`         |
+| `fork`        | `(fnJoin, fn1, fn2) => (val) => unknown` | applies `fn1`/`fn2` to `val`, merges via `fnJoin`      |
+| `pipeEach`    | `(...funcs) => (val) => void`            | runs every function against `val`, for side effects    |
+| `getFnName`   | `(func) => string`                       | function's own name                                    |
+| `getArgNames` | `(func) => string[]`                     | parameter names, including destructuring/rest/defaults |
 
 ### `validation`
 
-| Function | Signature | Example |
-|---|---|---|
-| `isObj` | `(val) => val is Record<string, unknown>` | `isObj({a:1})` → `true` |
-| `isFunction` | `(val) => val is Function` | `isFunction(() => {})` → `true` |
-| `checkType` | `(type) => (val) => val` | `checkType(Number)(42)` → `42`, else throws `TypeError` |
-| `tuple` | `(...typeInfo) => TupleConstructor` | runtime-checked, fixed-size, immutable tuples |
+| Function     | Signature                                 | Example                                                 |
+| ------------ | ----------------------------------------- | ------------------------------------------------------- |
+| `isObj`      | `(val) => val is Record<string, unknown>` | `isObj({a:1})` → `true`                                 |
+| `isFunction` | `(val) => val is Function`                | `isFunction(() => {})` → `true`                         |
+| `checkType`  | `(type) => (val) => val`                  | `checkType(Number)(42)` → `42`, else throws `TypeError` |
+| `tuple`      | `(...typeInfo) => TupleConstructor`       | runtime-checked, fixed-size, immutable tuples           |
 
 ### `math`
 
-| Function | Signature | Example |
-|---|---|---|
-| `isOdd` | `(val) => boolean` | `isOdd(3)` → `true` |
+| Function | Signature          | Example              |
+| -------- | ------------------ | -------------------- |
+| `isOdd`  | `(val) => boolean` | `isOdd(3)` → `true`  |
 | `isEven` | `(val) => boolean` | `isEven(4)` → `true` |
 
 ### `fs`
 
-| Function | Signature | Example |
-|---|---|---|
-| `checkAndCreateFile` / `deleteIfEmpty` / `isFile` / `existsAndIsFile` | file-level checks/ops | see [fs README](./src/fs/README.md) |
-| `readFile` / `writeFile` | `(path[, data]) => Promise` | async read/write |
-| `withSuffix` / `withSuffixCheckAndCreate` | `(suffix, dir, file) => path` | build/create a sibling file with a different suffix |
-| `getFiles` / `getFilteredFiles` / `getFilesExcluding` / `getFilteredFilesExcluding` | directory listing, filtered by extension and/or exclusion list | files only, never directories |
-| `listDirEntries` | `(dir) => string[]` | every entry (files **and** directories), unfiltered |
-| `listFiles` | `(dir) => Promise<string[]>` | file *names* (not full paths) |
-| `isDirectory` / `existsAndIsDirectory` / `createFolder` | directory checks/creation | recursive creation |
-| `resolveFilePath` / `resolveFilePaths` | path resolution helpers | single/batch |
+| Function                                                                            | Signature                                                      | Example                                             |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| `checkAndCreateFile` / `deleteIfEmpty` / `isFile` / `existsAndIsFile`               | file-level checks/ops                                          | see [fs README](./src/fs/README.md)                 |
+| `readFile` / `writeFile`                                                            | `(path[, data]) => Promise`                                    | async read/write                                    |
+| `withSuffix` / `withSuffixCheckAndCreate`                                           | `(suffix, dir, file) => path`                                  | build/create a sibling file with a different suffix |
+| `getFiles` / `getFilteredFiles` / `getFilesExcluding` / `getFilteredFilesExcluding` | directory listing, filtered by extension and/or exclusion list | files only, never directories                       |
+| `listDirEntries`                                                                    | `(dir) => string[]`                                            | every entry (files **and** directories), unfiltered |
+| `listFiles`                                                                         | `(dir) => Promise<string[]>`                                   | file _names_ (not full paths)                       |
+| `isDirectory` / `existsAndIsDirectory` / `createFolder`                             | directory checks/creation                                      | recursive creation                                  |
+| `resolveFilePath` / `resolveFilePaths`                                              | path resolution helpers                                        | single/batch                                        |
 
 ### `encoding`
 
-| Function | Signature | Example |
-|---|---|---|
-| `base64Encode` / `base64Decode` | `(str) => string` | round-trip Base64 |
-| `encodeEntity` / `decodeEntity` | `(str) => string` | numeric HTML entities |
-| `detectFileEncoding` | `(filePath) => string` | e.g. `'latin1'` |
+| Function                                                | Signature                                   | Example                   |
+| ------------------------------------------------------- | ------------------------------------------- | ------------------------- |
+| `base64Encode` / `base64Decode`                         | `(str) => string`                           | round-trip Base64         |
+| `encodeEntity` / `decodeEntity`                         | `(str) => string`                           | numeric HTML entities     |
+| `detectFileEncoding`                                    | `(filePath) => string`                      | e.g. `'latin1'`           |
 | `readFileWithDetectedEncoding` / `readFileWithEncoding` | `(filePath[, encoding]) => Promise<string>` | encoding-aware file reads |
 
 ## Project structure
