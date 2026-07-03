@@ -4,11 +4,10 @@ import {
     diffKeys,
     hasObj,
     pairsToObject,
-    isObj,
     objToSqlInserLine,
     objToTxt,
     toQuote
- } from '../src/objects/index.js';
+ } from '../src/object/index.js';
 
 
 describe('deepFreeze', () => {
@@ -60,31 +59,6 @@ describe('pairsToObject', () => {
     const result = pairsToObject(obj);
     expect(result).toEqual(obj);
   });
-});
-
-describe('isObj', () => {
-    it('should return true for a plain object', () => {
-        const obj = { name: 'John', age: 30 };
-        expect(isObj(obj)).toBe(true);
-    });
-
-    it('should return false for an array', () => {
-        const arr = [1, 2, 3];
-        expect(isObj(arr)).toBe(false);
-    });
-
-    it('should return false for a null value', () => {
-        expect(isObj(null)).toBe(false);
-    });
-
-    it('should return false for a function', () => {
-        const func = () => {};
-        expect(isObj(func)).toBe(false);
-    });
-
-    it('should return false for a primitive value', () => {
-        expect(isObj('string')).toBe(false);
-    });
 });
 
 describe('objToSqlInserLine', () => {

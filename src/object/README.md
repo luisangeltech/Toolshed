@@ -6,11 +6,10 @@ Utility functions for working with objects in JavaScript. This module includes t
 - Comparing two objects by key (`diffKeys`)
 - Checking whether an object contains nested objects (`hasObj`)
 - Converting flat key/value pairs into an object (`pairsToObject`)
-- Validating if a value is a plain object (`isObj`)
 - Converting objects to text or SQL lines (`objToSqlInserLine`, `objToTxt`)
 - Quoting values (`toQuote`)
 
-> ℹ️ **Looking for `hasntArray`/`hasntObj`/`isntArray`/`isntObj`?** They were removed from the public API — they were just `!hasArray(x)` / `!hasObj(x)` / `!Array.isArray(x)` / `!isObj(x)`. Negate the positive predicate directly instead of importing a fixed negated variant. Same reasoning for `isArray`: use the native `Array.isArray`.
+> ℹ️ **Looking for `isObj`?** It moved to [`validation/`](../validation/README.md) — it's a general-purpose type predicate, not object-transformation logic. `hasntArray`/`hasntObj`/`isntArray`/`isntObj` were removed entirely from the public API; negate the positive predicate directly (`!hasArray(x)`) instead of importing a fixed negated variant.
 
 ## 🧩 Available Functions
 
@@ -57,19 +56,6 @@ pairsToObject({ a: 1, b: 2 });
 
 ---
 
-### isObj(val)  
-Checks if a value is a plain object (not an array, not `null`, not a function, not a class instance).
-
-```js
-isObj({ a: 1 });
-// → true
-
-isObj([1, 2]);
-// → false
-```
-
----
-
 ### objToSqlInserLine(tableName, obj)  
 Converts a plain object or array into an SQL `INSERT INTO` line for `tableName`. Curried, so it can be partially applied per table. Values are inlined as literal SQL text (not parameterized) — intended for quick prototyping or generating static insert scripts, not for building queries from untrusted input.
 
@@ -111,7 +97,7 @@ toQuote({ a: 'world' });
 ## 📁 Structure
 
 ```bash
-objects/
+object/
 └── index.js
 └── README.md
 ```
@@ -119,7 +105,7 @@ objects/
 ## 🧪 Dependencies
 
 > [Ramda](https://ramdajs.com/): used for `R.curry` in `objToSqlInserLine` (partial application per table) and for the internal `R.pipe` chains that build the SQL line. Everything else in this module is plain JavaScript.
-> `../arrays/index.js` (`hasArray`): used internally by `objToSqlInserLine`.
+> `../array/index.js` (`hasArray`) and `../validation/index.js` (`isObj`): used internally by `objToSqlInserLine`/`deepFreeze`/`hasObj`/`pairsToObject`/`objToTxt`.
 
 ## 📜 License
 

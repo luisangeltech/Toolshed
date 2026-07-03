@@ -5,7 +5,7 @@ import {
   hasArray,
   removeAllFalsy,
   unique,
-} from '../src/arrays/index';
+} from '../src/array/index.js';
 
 describe('Array Utilities', () => {
   describe('chunk', () => {

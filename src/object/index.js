@@ -1,12 +1,13 @@
 /**
- * @file objects/index.js
+ * @file object/index.js
  * @fileoverview Utility functions for working with JavaScript objects.
  * Provides tools for inspecting, transforming, and deeply comparing plain or nested objects.
  *
- * @module objects
+ * @module object
  */
 import * as R from 'ramda';
-import { hasArray } from '../arrays/index.js';
+import { hasArray } from '../array/index.js';
+import { isObj } from '../validation/index.js';
 
 /**
  * Recursively freezes an object and all of its nested structures.
@@ -90,19 +91,6 @@ const pairsToObject = entry => {
 
     return entry;
 }
-
-/**
- * Determines whether the provided value is a plain object — not an array,
- * not `null`, and not an instance of a custom class.
- *
- * @param {*} val - The value to check.
- * @returns {boolean}
- */
-const isObj = val =>
-    val !== null &&
-    typeof val === 'object' &&
-    !Array.isArray(val) &&
-    Object.getPrototypeOf(val) === Object.prototype;
 
 /**
  * Converts a flat object or array into a SQL `INSERT INTO` line for a given table.
@@ -221,7 +209,6 @@ export {
     diffKeys,
     hasObj,
     pairsToObject,
-    isObj,
     objToSqlInserLine,
     objToTxt,
     toQuote

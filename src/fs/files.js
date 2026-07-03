@@ -1,9 +1,9 @@
 /**
- * @file files/index.js
- * @fileoverview File system utilities.
- * Allows reading, writing, validating, and processing files on disk.
- * 
- * @module files
+ * @file fs/files.js
+ * @fileoverview File-level utilities: reading, writing, validating, and processing
+ * individual files on disk.
+ *
+ * @module fs/files
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -47,7 +47,7 @@ const existsAndIsFile = R.curry((file) => {
 });
 
 /**
- * Filters files by extension.
+ * Filters a list of file paths by extension.
  * @param {string[]} extensions - Array of extensions (e.g., ['.txt']).
  * @param {string[]} files - Array of file paths.
  * @returns {string[]}
@@ -55,23 +55,6 @@ const existsAndIsFile = R.curry((file) => {
 const filterFilesByExt = R.curry((extensions, files) =>
   files.filter(x => extensions.includes(path.extname(x)))
 )
-
-/**
- * Gets filtered files by extensions from a directory.
- * @param {string[]} extensions - Extensions to filter.
- * @param {string} dir - Directory path.
- * @returns {string[]}
- */
-const getFilteredFilesInDir = R.curry((extensions, dir) =>
-  filterFilesByExt(extensions, getPathsInDir(dir))
-)
-
-/**
- * Reads a directory and returns the absolute paths of all files/directories inside.
- * @param {string} dir - Directory path.
- * @returns {string[]}
- */
-const getPathsInDir = dir => fs.readdirSync(dir).map(x => path.resolve(dir, x))
 
 /**
  * Checks if a path points to a file.
@@ -88,26 +71,6 @@ const isFile = file => fs.statSync(file).isFile()
 const readFile = async (filePath) => fs.promises.readFile(filePath, 'utf-8');
 
 /**
- * Checks if the file exists in ESP form, or creates it.
- * @param {string} dir - Directory.
- * @param {string} file - Original file.
- * @returns {{file: string, status: 'Created' | 'Exist'}}
- */
-const toEspFileCheckAndCreate = R.curry((dir, file) =>
-  checkAndCreateFile(toEspFilenameInDir(dir, file))
-)
-
-/**
- * Joins a base directory with a file name and replaces extension with '_esp.txt'.
- * @param {string} dir - Base directory.
- * @param {string} file - Original file path.
- * @returns {string}
- */
-const toEspFilenameInDir = R.curry((dir, file) =>
-  path.join(dir, path.basename(file).replace(/\.[^.]+$/, '_esp.txt'))
-)
-
-/**
  * Writes text to a file asynchronously, creating or overwriting it.
  * @param {string} filePath - The path to the file.
  * @param {string} data - The text to write.
@@ -122,16 +85,39 @@ const writeFile = async(filePath, data) => {
   });
 };
 
+/**
+ * Builds a sibling file path in `dir`, replacing the original extension with `suffix`.
+ * Generalizes the common "derive a related output file next to the original" pattern
+ * (e.g. `withSuffix('_esp.txt', dir, 'report.csv')` → `dir/report_esp.txt`).
+ *
+ * @param {string} suffix - Replacement for the original extension (e.g. '_esp.txt').
+ * @param {string} dir - Base directory.
+ * @param {string} file - Original file path.
+ * @returns {string}
+ */
+const withSuffix = R.curry((suffix, dir, file) =>
+  path.join(dir, path.basename(file).replace(/\.[^.]+$/, suffix))
+)
+
+/**
+ * Checks if the suffixed sibling file (see `withSuffix`) exists in `dir`, or creates it.
+ * @param {string} suffix - Replacement for the original extension.
+ * @param {string} dir - Directory.
+ * @param {string} file - Original file.
+ * @returns {{file: string, status: 'Created' | 'Exist'}}
+ */
+const withSuffixCheckAndCreate = R.curry((suffix, dir, file) =>
+  checkAndCreateFile(withSuffix(suffix, dir, file))
+)
+
 export {
   checkAndCreateFile,
   deleteIfEmpty,
   existsAndIsFile,
   filterFilesByExt,
-  getFilteredFilesInDir,
-  getPathsInDir,
   isFile,
   readFile,
-  toEspFileCheckAndCreate,
-  toEspFilenameInDir,
+  withSuffix,
+  withSuffixCheckAndCreate,
   writeFile
 };

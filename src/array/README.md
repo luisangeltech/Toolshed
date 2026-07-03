@@ -8,7 +8,7 @@ Utility functions for working with arrays in JavaScript. This module includes to
 - Detecting if an object contains arrays (`hasArray`)
 - Filtering unique values (`unique`)
 
-> ℹ️ **Checking if a value is an array?** Use the native `Array.isArray(value)` — this module no longer ships its own `isArray`. The previous implementation reimplemented `Array.isArray` (less correctly: it threw on `null`/`undefined`) and added no value over the built-in.
+> ℹ️ **Checking if a value is an array?** Use the native `Array.isArray(value)` — this module doesn't ship its own `isArray`.
 
 ## 🧩 Available Functions
 

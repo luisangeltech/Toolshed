@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'; // O usa jest
-import * as fnString from '../src/strings/index.js';
+import { describe, it, expect } from 'vitest';
+import * as fnString from '../src/string/index.js';
 
 
 describe('Text Utilities', () => {

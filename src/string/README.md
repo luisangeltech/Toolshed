@@ -2,12 +2,10 @@
 
 Funciones utilitarias para el análisis y comparación de textos a nivel de palabras en JavaScript. Este módulo es ideal para análisis lingüísticos, seguimiento de versiones o validación de texto.
 
-- Convertir cadenas a camelCase (`camelCase`)
-- Capitalizar la primera letra de una cadena (`capitalize`)
-- Encontrar fragmentos únicos en un texto comparado con otro (`findUnmatchedPhrases`)
-- Comparar dos textos y obtener coincidencias y diferencias a nivel de frases (`compare`)
-- Obtener la diferencia final entre dos cadenas (`getTrailingStringDifference`)
-- Convertir cadenas a kebab-case (`kebabCase`)
+Internamente se divide en dos responsabilidades, con un único barrel público (`index.js`):
+
+- **`case.js`** — conversión de formato: `camelCase`, `capitalize`, `kebabCase`.
+- **`diff.js`** — comparación/diff de texto: `compare`, `findUnmatchedPhrases`, `getTrailingStringDifference`.
 
 ## 🧩 Funciones Disponibles
 
@@ -76,11 +74,16 @@ kebabCase('Hola Mundo Grande');
 ## 📁 Estructura
 ```bash
 string/
-└── index.js
+├── case.js
+├── diff.js
+├── index.js
 └── README.md
 ```
 
 ## 🧪 Dependencias
-> Ninguna. El patrón `wordSplit` usado por `camelCase` y `kebabCase` para dividir palabras es una constante local del módulo (antes vivía en `regex/patterns.js`, que se extrajo a `packages/ini-toolkit`; se movió aquí porque es un patrón genérico de strings, no de INI/SQL/RDP).
+> Ninguna. `wordSplit` (usado por `camelCase`/`kebabCase`) es una constante local de `case.js`.
 
-Este módulo ya no depende de Ramda — `compare()` usaba `R.slice`/`R.join`/`R.split`/`R.trim`/`R.concat` para operaciones triviales de string/array que ahora son sus equivalentes nativos (`.
+Este módulo no depende de Ramda.
+
+## 📜 Licencia
+© MIT - Utilidades modulares para manipulación y comparación de texto en JavaScript.
