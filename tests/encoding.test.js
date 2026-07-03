@@ -1,6 +1,6 @@
 // __tests__/encoding.test.js
 
-import { describe, it, expect, vi, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import path from 'path';
 import * as fs from 'fs';
 import * as fnEncoding from '../src/encoding/index.js';
@@ -83,6 +83,8 @@ describe('Encoding Utilities', () => {
   afterAll(() => {
     try {
       fs.unlinkSync(TEST_FILE);
-    } catch (err) {}
+    } catch {
+      // Best-effort cleanup: file may already be gone or never created.
+    }
   });
 });

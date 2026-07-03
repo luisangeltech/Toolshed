@@ -1,12 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  debounce,
-  eitherFn,
-  fork,
-  getFnName,
-  getArgNames,
-  pipeEach,
-} from '../src/fp/index.js';
+import { debounce, eitherFn, fork, getFnName, getArgNames, pipeEach } from '../src/fp/index.js';
 
 describe('debounce', () => {
   it('should throw an error when invalid arguments are passed', () => {
@@ -17,7 +10,9 @@ describe('debounce', () => {
   it('should debounce a function', () => {
     return new Promise((resolve) => {
       let counter = 0;
-      const debouncedFn = debounce(() => { counter++; }, 50);
+      const debouncedFn = debounce(() => {
+        counter++;
+      }, 50);
 
       debouncedFn();
       debouncedFn();
@@ -32,8 +27,8 @@ describe('debounce', () => {
 
 describe('eitherFn', () => {
   it('should return the first truthy result', () => {
-    const fn1 = (val) => val > 0 ? val : null;
-    const fn2 = (val) => val <= 0 ? val : null;
+    const fn1 = (val) => (val > 0 ? val : null);
+    const fn2 = (val) => (val <= 0 ? val : null);
 
     expect(eitherFn(fn1, fn2, -5)).toBe(-5);
     expect(eitherFn(fn1, fn2, 10)).toBe(10);
@@ -69,6 +64,7 @@ describe('getFnName', () => {
 
 describe('getArgNames', () => {
   it('should return parameter names as an array', () => {
+    // eslint-disable-next-line no-unused-vars -- fixture inspected by name via reflection, never called
     function testFn(a, b, c) {}
     expect(getArgNames(testFn)).toEqual(['a', 'b', 'c']);
   });
@@ -79,6 +75,7 @@ describe('getArgNames', () => {
   });
 
   it('should support default values and rest parameters', () => {
+    // eslint-disable-next-line no-unused-vars -- fixture inspected by name via reflection, never called
     function testFn(a, b = 2, ...rest) {}
     expect(getArgNames(testFn)).toEqual(['a', 'b', '...rest']);
   });
@@ -87,8 +84,12 @@ describe('getArgNames', () => {
 describe('pipeEach', () => {
   it('should execute all functions in sequence', () => {
     let result = 0;
-    const increment = () => { result += 1; };
-    const double = () => { result *= 2; };
+    const increment = () => {
+      result += 1;
+    };
+    const double = () => {
+      result *= 2;
+    };
 
     const fn = pipeEach(increment, double);
     fn();
