@@ -25,6 +25,13 @@
     "coverage",
     "src/array/index.js",
     "src/object/index.js",
-    "src/fp/index.js"
+    "src/fp/index.js",
+    "src/validation/index.js",
+    "src/math/index.js",
+    "src/string/case.js",
+    "src/string/diff.js",
+    "src/fs/files.js",
+    "src/fs/directories.js",
+    "src/encoding/index.js"
   ]
 }
