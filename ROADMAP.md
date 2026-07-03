@@ -369,7 +369,7 @@ Cada fase es un PR/commit separado, revisable antes de avanzar a la siguiente. E
 | **F0** | Este documento (✅ hecho) | — |
 | **F1** | Decisión sobre `regex/` (§1.8: A, B o C) | Tu respuesta |
 | **F2** | ✅ **hecho** — Ramda trivial reemplazado por nativo y renombres aplicados en `arrays/`, `objects/` y `strings/` (sin mover carpetas todavía). Detalle abajo. | — |
-| **F3** | Reestructurar carpetas (§3) — mover archivos, actualizar imports, mover/renombrar tests | F2 |
+| **F3** | Reestructurar carpetas (§3) — mover archivos, actualizar imports, mover/renombrar tests. F3.1 (extraer `regex/` → `packages/ini-toolkit`) ✅ **hecho**, detalle en §8.2. F3.2-F3.5 pendientes. | F2 |
 | **F4** | TypeScript fase 1 (array, object, fp) | F3 |
 | **F5** | `package.json` + `exports` + LICENSE + metadata (§5) | F3 (no depende de TS) |
 | **F6** | Lint + Prettier + Vitest coverage | Puede correr en paralelo a F4/F5 |
@@ -394,9 +394,25 @@ Cambios ya hechos en el código real (verificados uno por uno, comportamiento pr
 
 **Ramda restante en el repo** (todo legítimo per §2): `R.curry` en `function/`, `folders/`, `files/`, `regex/match.js`, `objects/objToSqlInserLine`; `R.pipe` largo en `regex/cls.js` (`rdp.cleanText`) y en `objToSqlInserLine` (pendiente de una limpieza futura opcional).
 
+## 8.2 F3.1 — Registro de lo aplicado (extracción de `regex/`)
+
+Se ejecutó la opción A (§1.8): `regex/` salió del árbol de Toolshed y ahora vive como paquete independiente dentro del mismo repo, en `packages/ini-toolkit/` (`@craken420/ini-toolkit`, versión `0.1.0`). Detalle:
+
+- **Estructura nueva**: `packages/ini-toolkit/{src,tests}` con `package.json` propio (ESM, `exports` map con subpaths, `sideEffects: false`), `README.md` propio, y `vitest.config.js` propio. El root `package.json` ahora declara `"workspaces": ["packages/*"]`.
+- **`patterns.js`**: se movió tal cual salvo el objeto `string` (con `wordSplit`), que **no** se copió — ese patrón es genérico de manipulación de strings, no de INI/SQL/RDP, así que no pertenece a este paquete. Se reubicó como constante local dentro de `src/strings/index.js` en Toolshed, eliminando la dependencia cruzada `strings → regex` que existía antes.
+- **Bugs reales encontrados y corregidos durante la extracción** (no eran solo problemas de documentación — el código no funcionaba correctamente en estos casos, y se arreglaron tanto en la copia nueva de `packages/ini-toolkit` como en el `src/regex/` original mientras convivió con la copia, antes de borrarlo):
+  - `match.js` → `matchSectionHeader` leía `patt.rdp.sectionHeader`, que no existe (el patrón real vive en `patt.iniFile.sectionHeader`). La función devolvía `undefined.test(...)` y explotaba en cualquier uso real. Corregido a `patt.iniFile.sectionHeader`.
+  - `make.js` → `import adapt from './adapter.js'` usaba import por defecto, pero `adapter.js` solo exporta con nombre (`toObject`, `toRegExp`), sin `export default`. Esto rompía el `import` de `make.js` a nivel de módulo (`SyntaxError` en ESM), es decir, el archivo jamás pudo cargarse tal cual estaba. Corregido a `import * as adapt from './adapter.js'`.
+  - `cls.js` → `txt.trimEachLine` (pipe de Ramda) hacía `split` + `map(trim)` pero le faltaba el `R.join('\n')` final: devolvía un array en vez de un string. Esto no solo rompía las llamadas directas a `trimEachLine`, sino que reventaba el pipeline completo de `rdp.cleanText` (que la usa como paso intermedio) con un `TypeError` real al llegar al siguiente paso del pipe. Corregido agregando `R.join('\n')`.
+  - `cls.js` → `iniFile.removeHeaderlessComparisons` (y su espejo en `rdp`) hacían literalmente lo contrario de lo que su nombre y su JSDoc decían: en vez de eliminar las claves *sin* header, eliminaban las claves *con* header (usaban el patrón `keysWithoutHeader`, que en realidad captura "todo lo que sigue a un header", no lo anterior). Reescrito con una implementación mínima y explícita (buscar el primer header y descartar todo lo anterior) que si cumple lo que la función promete.
+  - `patterns.js` → `sql.detectNoLockHints` exigía `with(` pegado, sin espacio entre `WITH` y `(`. La forma más común en SQL real es `WITH (NOLOCK)`, con espacio, y no la matcheaba. Se amplió el patrón para aceptar espacio opcional entre `with` y `(`.
+  - Varios tests migrados desde `tests/regex.*.test.js` tenían fixtures que nunca coincidían con el comportamiento real (independiente de los bugs de arriba): textos de prueba con `_ABR_`/`_abbr_` que no son ninguna de las abreviaciones reales soportadas (`dlg|frm|rep|tbl|vis`), un `sampleINI` con indentación que rompía los matchers anclados a inicio de línea, un `removeComparisonsOutsideHeader`/`removeContentOutsideHeader` probado con headers sin `/` (el matcher espera formato `archivo/Sección`), y un par de aserciones con el valor esperado mal escrito (`removeComments` con un espacio extra, `matchKeyContent` esperando la línea completa en vez del valor). Todos corregidos para reflejar el comportamiento real verificado, no relajados a `toBeTruthy()`.
+- **Verificación**: dado que `vitest` no puede correr en este entorno (binario nativo de `rollup` no disponible — problema del sandbox, no del código), cada uno de los 5 archivos de test migrados (`adapter`, `cls`, `make`, `match`, `patterns`) se verificó ejecutando manualmente cada aserción contra el módulo real con Node puro, incluyendo el pipeline completo `rdp.cleanText` de punta a punta.
+- **Limpieza final**: se borró `src/regex/` completo y los 5 `tests/regex.*.test.js` originales del árbol de Toolshed (con permiso explícito, ya que el workspace tiene protección contra borrado). Se actualizó `index.js` raíz (ya no importa/exporta `regex`) y `README.md` raíz (tabla de módulos, estructura de carpetas, nota explicando la extracción).
+
 ## 9. Decisiones que necesito de ti antes de seguir
 
-1. **§1.8 — `regex/`:** ¿opción A (paquete separado), B (entry point secundario `toolshed/ini`), o C (dejarlo dentro tal cual)? Esto determina si F3 en adelante incluye o no ese módulo.
+1. ~~**§1.8 — `regex/`**~~ ✅ resuelto: opción A (paquete separado). Ya ejecutado como `packages/ini-toolkit`, ver §8.2.
 2. **Nombre del paquete npm:** ¿`toolshed` a secas (si está libre) o con scope `@luisangeltech/toolshed`?
 3. ~~**`objToSqlInserLine`**~~ ✅ resuelto: se generaliza recibiendo `tableName` (currificada) y se queda pública. Ya implementado.
 4. **Orden de ejecución:** ¿seguimos F1→F11 en orden, o prefieres que arranque ya con F2 (los cambios de código que no dependen de tu decisión sobre `regex/`) mientras piensas el punto 1?

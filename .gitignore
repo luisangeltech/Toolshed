@@ -1,2 +1,5 @@
 \node_modules
 \package-lock.json
+
+# Sub-packages under packages/ are standalone repos, not tracked by DarkBox itself.
+/packages/

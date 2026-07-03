@@ -1,22 +1,21 @@
 {
   "name": "mytools",
   "version": "1.0.0",
-  "description": "General purpose functional utility library for JavaScript: array/object/string helpers, INI/SQL text cleaning via regex, file and folder helpers, and encoding utilities.",
+  "description": "General purpose functional utility library for JavaScript: array/object/string helpers, file and folder helpers, and encoding utilities.",
   "main": "index.js",
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "test": "vitest"
   },
   "keywords": [
-    "Js",
-    "Javascript",
-    "NodeJs",
-    "Node",
-    "SQL Server",
-    "SQL",
-    "RegExp",
-    "Regular Expressions",
-    "Expresiones regulares"
+    "javascript",
+    "nodejs",
+    "utilities",
+    "functional",
+    "ramda"
   ],
   "author": "Luis Angel Peña Zuñiga",
   "license": "MIT",
